@@ -300,7 +300,8 @@ header{top:32px}
 body.pv .pdp{opacity:1;pointer-events:auto;transform:none}
 body.pv .scrim{opacity:1;pointer-events:auto}
 .pdp .pg{background:#efefef;position:relative;display:grid;place-items:center;min-height:0}
-.pdp .pg>img{width:82%;height:86%;object-fit:contain;mix-blend-mode:multiply}
+.pdp .pg{overflow:hidden}
+.pdp .pg>img{position:absolute;top:7%;left:9%;width:82%;height:86%;object-fit:contain;mix-blend-mode:multiply}
 .pdp .pg>img.model{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;mix-blend-mode:normal}
 .thumbs{position:absolute;left:16px;bottom:16px;display:flex;gap:8px;z-index:2}
 .thumbs button{width:64px;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#f7f7f7;border:2px solid rgba(0,0,0,.08)!important;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
