@@ -300,7 +300,13 @@ header{top:32px}
 body.pv .pdp{opacity:1;pointer-events:auto;transform:none}
 body.pv .scrim{opacity:1;pointer-events:auto}
 .pdp .pg{background:#efefef;position:relative;display:grid;place-items:center;min-height:0}
-.pdp .pg img{width:82%;height:86%;object-fit:contain;mix-blend-mode:multiply}
+.pdp .pg>img{width:82%;height:86%;object-fit:contain;mix-blend-mode:multiply}
+.pdp .pg>img.model{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;mix-blend-mode:normal}
+.thumbs{position:absolute;left:16px;bottom:16px;display:flex;gap:8px;z-index:2}
+.thumbs button{width:64px;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#f7f7f7;border:2px solid rgba(0,0,0,.08)!important;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.thumbs button.on{border-color:#111!important}
+.thumbs img{width:86%;height:86%;object-fit:contain;mix-blend-mode:multiply}
+.thumbs button.m img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;mix-blend-mode:normal}
 .pdp .pg .badge{top:16px;left:16px}
 .pdp .pb{overflow:auto;padding:26px 30px 28px;display:flex;flex-direction:column;gap:16px}
 .pdp .x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:var(--bg);font-size:22px;z-index:3}
@@ -635,12 +641,16 @@ $('#q').addEventListener('input',e=>search(e.target.value));
 const DESC={jacket:'Boxy track jacket in a crisp nylon shell with a soft mesh lining. Two-way front zip, elastic cuffs and the Maverick star on the chest.',hoodie:'Heavyweight 420 gsm loopback fleece, garment dyed and pre-washed so it keeps its shape. Dropped shoulders and a double-layer hood.',tee:'Oversized fit in 240 gsm combed cotton. Rib collar, dropped shoulders and a boxy length that sits at the hip.',bottom:'Relaxed wide leg with an elastic waist and drawcord, deep side pockets and a hem that pools over sneakers.'};
 const KN={jacket:'Jackets',hoodie:'Hoodies',tee:'Tees & tops',bottom:'Bottoms'};
 let pvSel='';
+const CHAR={Rogue:'char1',Nova:'char2',Orbit:'char3',Seven:'char4',Shade:'char5',Drift:'char6'};
+let GAL=[];
 const LOOK={Rogue:[18,20],Nova:[19,20],Orbit:[21,20],Seven:[22,20],Shade:[23,20],Drift:[24,25]};
 function openPV(id){
  const p=P.find(x=>x.id===id);if(!p)return;pvSel='';
+ GAL=[{src:p.img,alt:p.n}];
+ if(p.w&&CHAR[p.w]){GAL.push({src:`img/${CHAR[p.w]}.jpg`,alt:`${p.w} wearing the ${p.n}`,m:1});(LOOK[p.w]||[]).filter(id=>id!==p.id).forEach(id=>{const x=P.find(q=>q.id===id);GAL.push({src:x.img,alt:x.n})})}
  const look=P.filter(x=>x.k!==p.k&&x.t!=='out').sort((a,b)=>((a.id*7+id)%11)-((b.id*7+id)%11)).slice(0,3);
  const cta=p.t==='out'?`<button class="bk" data-toast="We'll email you if ${p.n} comes back">Sold out · Notify me</button>`:`<button class="bk" id="padd" data-add="${p.id}" data-sz="">${p.t==='pre'?'Pre-order':'Add to bag'} · ${inr(p.p)}</button>`;
- $('#pdp').innerHTML=`<button class="x" data-close aria-label="Close">×</button><div class="pg">${badge(p)}${pim(p)}</div><div class="pb">
+ $('#pdp').innerHTML=`<button class="x" data-close aria-label="Close">×</button><div class="pg">${badge(p)}<img id="pgm" src="${GAL[0].src}" alt="${GAL[0].alt}">${GAL.length>1?`<div class="thumbs">${GAL.map((g,i)=>`<button data-gi="${i}" class="${i?'':'on'} ${g.m?'m':''}" aria-label="${g.alt}"><img src="${g.src}" alt=""></button>`).join('')}</div>`:''}</div><div class="pb">
  ${p.w&&LOOK[p.w]?`<div class="look"><span>The ${p.w} look</span><div>${LOOK[p.w].map(id=>{const x=P.find(q=>q.id===id);return `<button data-pv="${x.id}" class="${x.id===p.id?'cur':''}" aria-label="${x.n}" title="${x.n}">${pim(x)}</button>`}).join('')}</div></div>`:''}<span class="crumb">Shop / ${KN[p.k]}${p.w?` · As worn by ${p.w}`:''}</span><h2>${p.n}</h2>
  <div class="pr mono">${inr(p.p)}<small>Inclusive of all taxes</small></div>
  <div class="cl" style="font-size:13.5px;color:var(--ink)"><i style="background:${p.col};width:14px;height:14px"></i>Colour: ${CN[p.col]||''}</div>
@@ -662,6 +672,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('a,button');if(!t)return;const d=t.dataset;
  if(d.f){filter=(t.id==='filt'&&filter!=='all')?'all':d.f;grid();closeAll()}
  if(d.pv){e.preventDefault();openPV(+d.pv);return}
+ if(d.gi){const g=GAL[+d.gi],m=$('#pgm');m.src=g.src;m.alt=g.alt;m.classList.toggle('model',!!g.m);t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));return}
  if(d.psz){pvSel=d.psz;t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b===t));const a=$('#padd');if(a)a.dataset.sz=pvSel;return}
  if(d.add){const id=+d.add,p=P.find(x=>x.id===id);if(d.sz===''){toast('Pick a size first');return}
   const sz=d.sz||defSz(p),f=bag.find(i=>i.id===id&&i.sz===sz);f?f.q++:bag.push({id,q:1,sz});renderBag();closeAll();B.classList.add('bag')}
