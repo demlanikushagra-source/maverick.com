@@ -430,9 +430,6 @@ body.dark .mark,:root[data-theme=dark] body:not(.light) .mark{background:linear-
 @media(max-width:1000px){.frow{grid-template-columns:repeat(6,1fr)}}
 @media(max-width:640px){.faces{padding:40px 16px 48px}.frow{grid-template-columns:repeat(3,1fr);gap:6px}}
 
-.im.st img.fa{position:absolute;right:10px;top:10px;z-index:3;width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:opacity .3s}
-@media(hover:hover){.pc:hover .im.st img.fa{opacity:0}}
-@media(max-width:640px){.im.st img.fa{width:32px;height:32px;right:8px;top:8px}}
 </style>
 </head>
 <body class="pre-on">
@@ -629,8 +626,7 @@ const badge=p=>p.t==='pre'?'<span class="badge">Pre-order</span>':p.t==='out'?'<
 const CHAR={Rogue:'char1',Nova:'char2',Orbit:'char3',Seven:'char4',Shade:'char5',Drift:'char6'};
 const MOD={1:['static'],2:['tank',3],3:['tank',2],4:['hoodie'],5:['bluetee'],6:['bonetee'],7:['wind',14],8:['ash'],9:['swirl',10],10:['swirl',9],11:['star',12],12:['star',11],13:['jersey'],14:['wind',7],15:['muscle',17],16:['funnel'],17:['muscle',15]};
 const mimg=p=>p.w&&CHAR[p.w]?`img/${CHAR[p.w]}.jpg`:MOD[p.id]?`img/m-${MOD[p.id][0]}.jpg`:'';
-const face=p=>mimg(p)?mimg(p).replace('img/','img/face/'):'';
-const stand=p=>`<div class="im st"><a class="pvl" href="#p${p.id}" data-pv="${p.id}" aria-label="View ${p.n}">${pim(p,'g1')}${mimg(p)?`<img class="mo" src="${mimg(p)}" alt="" loading="lazy"><img class="fa" src="${face(p)}" alt="" loading="lazy">`:''}</a>${badge(p)}${p.t==='out'?'':`<div class="qa"><span>Quick add</span><div>${SZ(p).map((z,i)=>`<button data-add="${p.id}" data-sz="${z}" ${gone(p,i)?'disabled':''} aria-label="Add ${p.n} size ${z}">${z}</button>`).join('')}</div></div>`}</div>`;
+const stand=p=>`<div class="im st"><a class="pvl" href="#p${p.id}" data-pv="${p.id}" aria-label="View ${p.n}">${pim(p,'g1')}${mimg(p)?`<img class="mo" src="${mimg(p)}" alt="" loading="lazy">`:''}</a>${badge(p)}${p.t==='out'?'':`<div class="qa"><span>Quick add</span><div>${SZ(p).map((z,i)=>`<button data-add="${p.id}" data-sz="${z}" ${gone(p,i)?'disabled':''} aria-label="Add ${p.n} size ${z}">${z}</button>`).join('')}</div></div>`}</div>`;
 const info=p=>`<div class="pi"><div><h3><a href="#p${p.id}" data-pv="${p.id}">${p.n}</a></h3><span class="mono">${inr(p.p)}${p.t==='out'?'<span class="so">SOLD OUT</span>':''}</span><span class="cl"><i style="background:${p.col}"></i>${CN[p.col]||''}${p.w?` · Worn by ${p.w}`:''}</span></div><button class="plus" data-pv="${p.id}" aria-label="Choose a size for ${p.n}">+</button></div>`;
 function grid(){
  const L=P.filter(p=>filter==='all'||p.k===filter||p.g===filter||(filter==='cast'&&p.w));
@@ -673,7 +669,7 @@ const LOOK={Rogue:[18,20],Nova:[19,20],Orbit:[21,20],Seven:[22,20],Shade:[23,20]
 function openPV(id){
  const p=P.find(x=>x.id===id);if(!p)return;pvSel='';
  GAL=[{src:p.img,alt:p.n}];
- if(mimg(p)){GAL.push({src:mimg(p),alt:`${p.w||'Model'} wearing the ${p.n}`,m:1});GAL.push({src:face(p),alt:`Close-up of ${p.w||'the model'} in the ${p.n}`,m:1});(p.w?LOOK[p.w]||[]:MOD[p.id].slice(1)).filter(id=>id!==p.id).forEach(id=>{const x=P.find(q=>q.id===id);GAL.push({src:x.img,alt:x.n})})}
+ if(mimg(p)){GAL.push({src:mimg(p),alt:`${p.w||'Model'} wearing the ${p.n}`,m:1});(p.w?LOOK[p.w]||[]:MOD[p.id].slice(1)).filter(id=>id!==p.id).forEach(id=>{const x=P.find(q=>q.id===id);GAL.push({src:x.img,alt:x.n})})}
  const look=P.filter(x=>x.k!==p.k&&x.t!=='out').sort((a,b)=>((a.id*7+id)%11)-((b.id*7+id)%11)).slice(0,3);
  const cta=p.t==='out'?`<button class="bk" data-toast="We'll email you if ${p.n} comes back">Sold out · Notify me</button>`:`<button class="bk" id="padd" data-add="${p.id}" data-sz="">${p.t==='pre'?'Pre-order':'Add to bag'} · ${inr(p.p)}</button>`;
  $('#pdp').innerHTML=`<button class="x" data-close aria-label="Close">×</button><div class="pg">${badge(p)}<img id="pgm" src="${GAL[0].src}" alt="${GAL[0].alt}"></div><div class="pb">
