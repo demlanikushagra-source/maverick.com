@@ -399,6 +399,14 @@ body.dark .mark,:root[data-theme=dark] body:not(.light) .mark{background:linear-
 .spk{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);background:var(--ink);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;transform:scale(0);pointer-events:none}
 .spk.on{animation:twk 1.2s ease-in-out var(--d) infinite}
 @keyframes twk{0%,100%{opacity:0;transform:scale(.15) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}}
+.look{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.look>span{font-size:13.5px;font-weight:500}
+@media(min-width:821px){.look{margin-right:44px}}
+.look div{display:flex;gap:8px}
+.look button{width:58px;aspect-ratio:3/4;background:#efefef;border-radius:8px;display:grid;place-items:center;overflow:hidden;border:1.5px solid transparent!important}
+.look button.cur{border-color:var(--ink)!important}
+.look button:hover{border-color:var(--mute)!important}
+.look img{width:86%;height:86%;object-fit:contain;mix-blend-mode:multiply}
 @media(prefers-reduced-motion:reduce){.pre{display:none!important}*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -627,12 +635,13 @@ $('#q').addEventListener('input',e=>search(e.target.value));
 const DESC={jacket:'Boxy track jacket in a crisp nylon shell with a soft mesh lining. Two-way front zip, elastic cuffs and the Maverick star on the chest.',hoodie:'Heavyweight 420 gsm loopback fleece, garment dyed and pre-washed so it keeps its shape. Dropped shoulders and a double-layer hood.',tee:'Oversized fit in 240 gsm combed cotton. Rib collar, dropped shoulders and a boxy length that sits at the hip.',bottom:'Relaxed wide leg with an elastic waist and drawcord, deep side pockets and a hem that pools over sneakers.'};
 const KN={jacket:'Jackets',hoodie:'Hoodies',tee:'Tees & tops',bottom:'Bottoms'};
 let pvSel='';
+const LOOK={Rogue:[18,20],Nova:[19,20],Orbit:[21,20],Seven:[22,20],Shade:[23,20],Drift:[24,25]};
 function openPV(id){
  const p=P.find(x=>x.id===id);if(!p)return;pvSel='';
  const look=P.filter(x=>x.k!==p.k&&x.t!=='out').sort((a,b)=>((a.id*7+id)%11)-((b.id*7+id)%11)).slice(0,3);
  const cta=p.t==='out'?`<button class="bk" data-toast="We'll email you if ${p.n} comes back">Sold out · Notify me</button>`:`<button class="bk" id="padd" data-add="${p.id}" data-sz="">${p.t==='pre'?'Pre-order':'Add to bag'} · ${inr(p.p)}</button>`;
  $('#pdp').innerHTML=`<button class="x" data-close aria-label="Close">×</button><div class="pg">${badge(p)}${pim(p)}</div><div class="pb">
- <span class="crumb">Shop / ${KN[p.k]}${p.w?` · As worn by ${p.w}`:''}</span><h2>${p.n}</h2>
+ ${p.w&&LOOK[p.w]?`<div class="look"><span>The ${p.w} look</span><div>${LOOK[p.w].map(id=>{const x=P.find(q=>q.id===id);return `<button data-pv="${x.id}" class="${x.id===p.id?'cur':''}" aria-label="${x.n}" title="${x.n}">${pim(x)}</button>`}).join('')}</div></div>`:''}<span class="crumb">Shop / ${KN[p.k]}${p.w?` · As worn by ${p.w}`:''}</span><h2>${p.n}</h2>
  <div class="pr mono">${inr(p.p)}<small>Inclusive of all taxes</small></div>
  <div class="cl" style="font-size:13.5px;color:var(--ink)"><i style="background:${p.col};width:14px;height:14px"></i>Colour: ${CN[p.col]||''}</div>
  <div class="szh"><span>Size</span><button data-toast="Our fits run oversized. Take your usual size for a loose fit, or size down for a closer one">Size guide</button></div>
