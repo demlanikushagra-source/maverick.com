@@ -391,6 +391,14 @@ body.dark .mark,:root[data-theme=dark] body:not(.light) .mark{background:linear-
 .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.38) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.5;mix-blend-mode:overlay}
 .slide img{image-rendering:auto}
 .cc img{object-position:50% 12%}
+.plogo .glit,.plogo .sheen{clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+.plogo .glit{background:radial-gradient(circle,#fff 0 1px,transparent 1.7px) 0 0/9px 9px,radial-gradient(circle,rgba(255,255,255,.75) 0 .8px,transparent 1.4px) 4px 5px/13px 11px,radial-gradient(circle,#a8a8ad 0 1.1px,transparent 1.7px) 2px 7px/17px 15px;animation:glit .9s steps(3) infinite}
+@keyframes glit{0%{background-position:0 0,4px 5px,2px 7px}33%{background-position:5px 3px,0 1px,9px 2px}66%{background-position:2px 6px,8px 8px,4px 11px}100%{background-position:0 0,4px 5px,2px 7px}}
+.plogo .sheen{background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) 0 0/260% 100% no-repeat;animation:sheen 1.5s ease-in-out infinite}
+@keyframes sheen{from{background-position:120% 0}to{background-position:-20% 0}}
+.spk{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);background:var(--ink);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;transform:scale(0);pointer-events:none}
+.spk.on{animation:twk 1.2s ease-in-out var(--d) infinite}
+@keyframes twk{0%,100%{opacity:0;transform:scale(.15) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}}
 @media(prefers-reduced-motion:reduce){.pre{display:none!important}*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -406,7 +414,7 @@ body.dark .mark,:root[data-theme=dark] body:not(.light) .mark{background:linear-
 <symbol id="mm" viewBox="0 0 120 50"><text x="60" y="40" text-anchor="middle" textLength="114" lengthAdjust="spacingAndGlyphs" font-family="Inter Tight,Arial,sans-serif" font-weight="600" font-style="italic" font-size="44" letter-spacing="-2" fill="currentColor">MVRK</text></symbol>
 </defs></svg>
 
-<div class="pre" id="pre" aria-hidden="true"><div class="plogo" id="plogo"><span class="lg-img ghost"></span><span class="lg-img fill"></span></div><p class="pre-n mono" id="pren">000</p><button class="pre-skip mono" id="skip" tabindex="-1">SKIP</button></div>
+<div class="pre" id="pre" aria-hidden="true"><div class="plogo" id="plogo"><span class="lg-img ghost"></span><span class="lg-img fill"></span><span class="lg-img glit"></span><span class="lg-img sheen"></span></div><p class="pre-n mono" id="pren">000</p><button class="pre-skip mono" id="skip" tabindex="-1">SKIP</button></div>
 <div class="ann" role="region" aria-label="Store news"><div class="trk"><span>Free shipping on orders over ₹2,999</span><span>Cash on delivery across India</span><span>Easy 7-day exchanges</span><span>Drop 07 · Off Grid is live</span><span>Free shipping on orders over ₹2,999</span><span>Cash on delivery across India</span><span>Easy 7-day exchanges</span><span>Drop 07 · Off Grid is live</span></div></div>
 <header id="hdr" class="g">
   <nav class="nl" aria-label="Main">
@@ -687,9 +695,12 @@ tick();setInterval(tick,30000);
 }
 { // preloader: 000 to 100 while the wordmark fills, then the panel lifts
  const pre=$('#pre'),n=$('#pren'),lg=$('#plogo');let done=false;
- const finish=()=>{if(done)return;done=true;n.textContent='100';lg.style.setProperty('--p','100%');pre.classList.add('out');setTimeout(()=>{B.classList.remove('pre-on');pre.remove()},900);mvFilm.start()};
+ let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+ const spk=Array.from({length:16},(_,i)=>{const x=3+i*94/15+(rnd()-.5)*4,y=[-22,118,30,70][i%4]+(rnd()-.5)*16,e=document.createElement('i');e.className='spk';e.style.cssText=`left:${x}%;top:${y}%;--s:${7+rnd()*13}px;--d:${(rnd()*1.1).toFixed(2)}s`;lg.appendChild(e);return [x,e]});
+ const glint=v=>spk.forEach(([x,e])=>{if(v>=x)e.classList.add('on')});
+ const finish=()=>{if(done)return;done=true;n.textContent='100';lg.style.setProperty('--p','100%');glint(100);pre.classList.add('out');setTimeout(()=>{B.classList.remove('pre-on');pre.remove()},900);mvFilm.start()};
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){B.classList.remove('pre-on');pre.remove();mvFilm.start()}
- else{const T=1900,t0=performance.now();const step=t=>{if(done)return;const x=Math.min(1,(t-t0)/T),e=1-Math.pow(1-x,3),v=Math.round(e*100);n.textContent=String(v).padStart(3,'0');lg.style.setProperty('--p',v+'%');x<1?requestAnimationFrame(step):setTimeout(finish,250)};requestAnimationFrame(step);$('#skip').addEventListener('click',finish);pre.addEventListener('click',finish);setTimeout(finish,4000)}
+ else{const T=1900,t0=performance.now();const step=t=>{if(done)return;const x=Math.min(1,(t-t0)/T),e=1-Math.pow(1-x,3),v=Math.round(e*100);n.textContent=String(v).padStart(3,'0');lg.style.setProperty('--p',v+'%');glint(v);x<1?requestAnimationFrame(step):setTimeout(finish,250)};requestAnimationFrame(step);$('#skip').addEventListener('click',finish);pre.addEventListener('click',finish);setTimeout(finish,4000)}
 }
 grid();renderBag();
 }
