@@ -562,7 +562,7 @@ body.dark .mark,:root[data-theme=dark] body:not(.light) .mark{background:linear-
     <nav aria-label="Company"><h4>Company</h4><a href="#bts">About us</a><a href="#bts">Behind the scenes</a><a href="#foot">Terms</a><a href="#foot">Privacy</a><button data-dark>Dark mode</button></nav>
   </div>
   <div class="pay"><span>We accept</span><div><i>UPI</i><i>VISA</i><i>Mastercard</i><i>RuPay</i><i>Net banking</i><i>COD</i></div></div>
-  <div class="fbot mono"><span>Timezone: Asia / Calcutta</span><span>© 2026 Maverick · sample products and prices</span><span id="clock">&nbsp;</span></div>
+  <div class="fbot mono"><span>Timezone: Asia / Kolkata (IST)</span><span>© 2026 Maverick · sample products and prices</span><span id="clock">&nbsp;</span></div>
 </footer>
 
 <div class="scrim" id="scrim"></div>
@@ -718,7 +718,7 @@ $('#nlf').addEventListener('submit',e=>{e.preventDefault();$('#ok').textContent=
 const hdr=$('#hdr'),hero=$('.hero');
 function onS(){hdr.classList.toggle('solid',scrollY>hero.offsetHeight-70||B.classList.contains('mm'))}
 addEventListener('scroll',onS,{passive:true});onS();
-function tick(){const n=new Date(),h=n.getHours(),m=String(n.getMinutes()).padStart(2,'0');$('#clock').textContent=`${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}, it's ${String(h).padStart(2,'0')}:${m}`}
+function tick(){const t=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),h=+t.find(x=>x.type==='hour').value,m=t.find(x=>x.type==='minute').value;$('#clock').textContent=`${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}, it's ${String(h).padStart(2,'0')}:${m} IST`}
 tick();setInterval(tick,30000);
 
 { // hero film: timed cuts like a campaign trailer

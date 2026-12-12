@@ -189,7 +189,7 @@ secs.concat([$('#contact')]).forEach(s=>io.observe(s));
 $$('.tabs button').forEach(b=>b.addEventListener('click',()=>{$$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$('#t-tops').hidden=b.dataset.tab!=='tops';$('#t-bots').hidden=b.dataset.tab!=='bots'}));
 $('#trk').addEventListener('submit',e=>{e.preventDefault();const id=$('#ord').value.trim().toUpperCase().replace(/[<>&"']/g,'');
  const st=[['Ordered','6 Dec'],['Packed','7 Dec'],['Shipped','8 Dec · Bluedart'],['Out for delivery','Expected 10 Dec']];
- const r=$('#tres');r.innerHTML='<span class="mono">ORDER '+id+' · SAMPLE RESULT</span><h3>On its way, expected by 10 December</h3><div class="steps">'+st.map((s,i)=>'<div class="'+(i<3?'done':'now')+'">'+s[0]+'<small>'+s[1]+'</small></div>').join('')+'</div>'});
+ const r=$('#tres');r.innerHTML='<span class="mono">ORDER '+id+' · SAMPLE RESULT</span><h3>On its way, expected by '+new Date(Date.now()+3*864e5).toLocaleDateString('en-IN',{day:'numeric',month:'long',timeZone:'Asia/Kolkata'})+'</h3><div class="steps">'+st.map((s,i)=>'<div class="'+(i<3?'done':'now')+'">'+s[0]+'<small>'+s[1]+'</small></div>').join('')+'</div>'});
 $('#cf').addEventListener('submit',e=>{e.preventDefault();$('#cok').textContent='Thanks, message received. We reply within 24 hours (demo, nothing is sent).';e.target.reset()});
 }
 </script>
