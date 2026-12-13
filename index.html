@@ -182,7 +182,7 @@ body.mm .mnav{display:flex}
 .cc img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
 .slide.on .cc{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.15s)}
 @keyframes rise{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-.cc figcaption{position:absolute;left:16px;top:84px;color:#fff;display:grid;gap:6px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.cc figcaption{position:absolute;left:16px;top:112px;color:#fff;display:grid;gap:6px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .cc b{font:400 clamp(22px,2.6vw,34px)/1 "Pixelify Sans",monospace}
 .cc .mono{font-size:11px;opacity:.85}
 .slide.solo .kb{object-fit:contain;object-position:50% 100%;z-index:1}
@@ -194,7 +194,7 @@ body.mm .mnav{display:flex}
 .slide.on .six img{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.1s)}
 .linelogo{position:absolute;left:50%;top:44%;width:min(520px,70vw);transform:translate(-50%,-50%);color:#fff;z-index:2;filter:drop-shadow(0 4px 20px rgba(0,0,0,.6))}
 .city img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
-@media(max-width:700px){.six{grid-template-columns:repeat(3,minmax(0,1fr))}.cc figcaption{top:96px;left:10px}.cc b{font-size:20px}.solotag{top:110px;right:18px}}
+@media(max-width:700px){.six{grid-template-columns:repeat(3,minmax(0,1fr))}.cc figcaption{top:156px;left:10px}.cc b{font-size:20px}.solotag{top:160px;right:18px}}
 /* product photos */
 img.ph{display:block;max-width:100%;object-fit:contain}
 .im.st{background:#fff;border-radius:12px;place-items:center;overflow:visible}
@@ -430,6 +430,8 @@ body.dark .mark,:root[data-theme=dark] body:not(.light) .mark{background:linear-
 @media(max-width:1000px){.frow{grid-template-columns:repeat(6,1fr)}}
 @media(max-width:640px){.faces{padding:40px 16px 48px}.frow{grid-template-columns:repeat(3,1fr);gap:6px}}
 
+
+@media(max-width:640px){.faces{padding:40px 24px 48px}.fpro .im,.fpro .pi{width:100%}.fpro .see{margin-right:0}.city.c-1{display:none}.globe h2{font-size:30px}}
 </style>
 </head>
 <body class="pre-on">
@@ -483,7 +485,7 @@ body.dark .mark,:root[data-theme=dark] body:not(.light) .mark{background:linear-
   <div class="cutbar" id="cutbar" aria-hidden="true"></div>
   <div class="hshade" aria-hidden="true"></div>
   <div class="htxt"><div class="hmeta"><i aria-hidden="true"></i>Drop 07 · Off Grid is live</div><h1 class="pix">Maverick, welcome to the pack</h1><p>Six characters, twenty-five pieces, one numbered run. Made once and never restocked.</p><div class="hcta"><a class="w" href="#arrivals" data-f="all">Shop the drop</a><a class="o" href="#cast">Meet the cast</a></div></div>
-  <div class="hctl"><button class="pill" id="replay">Watch trailer</button><button class="circ" aria-label="Pause" id="pause">❚❚</button><button class="circ" aria-label="Mute" data-toast="The film has no sound in this demo">♪</button></div>
+  <div class="hctl"><button class="pill" id="replay">Watch trailer</button><button class="circ" aria-label="Pause" id="pause">❚❚</button></div>
 </section>
 
 <div class="band" aria-hidden="true"><div class="trk"><span>OFF GRID</span><span>✦</span><span>DROP 07</span><span>✦</span><span>MADE ONCE</span><span>✦</span><span>NEVER RESTOCKED</span><span>✦</span><span>OFF GRID</span><span>✦</span><span>DROP 07</span><span>✦</span><span>MADE ONCE</span><span>✦</span><span>NEVER RESTOCKED</span><span>✦</span><span>OFF GRID</span><span>✦</span><span>DROP 07</span><span>✦</span><span>MADE ONCE</span><span>✦</span><span>NEVER RESTOCKED</span><span>✦</span><span>OFF GRID</span><span>✦</span><span>DROP 07</span><span>✦</span><span>MADE ONCE</span><span>✦</span><span>NEVER RESTOCKED</span><span>✦</span></div></div>
@@ -559,7 +561,7 @@ body.dark .mark,:root[data-theme=dark] body:not(.light) .mark{background:linear-
     <div><h4>Maverick</h4><p>Oversized streetwear in numbered runs. Every drop is made once and never restocked.</p><div class="soc"><a href="#foot" aria-label="Instagram" data-toast="Opens Instagram on the live site"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a href="#foot" aria-label="YouTube" data-toast="Opens YouTube on the live site"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg></a><a href="#foot" aria-label="X" data-toast="Opens X on the live site"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20" stroke="currentColor" stroke-width="1.8"/></svg></a></div></div>
     <nav aria-label="Shop"><h4>Shop</h4><a href="#arrivals" data-f="all">New arrivals</a><a href="#arrivals" data-f="jacket">Jackets</a><a href="#arrivals" data-f="hoodie">Hoodies</a><a href="#arrivals" data-f="tee">Tees &amp; tops</a><a href="#arrivals" data-f="bottom">Bottoms</a></nav>
     <nav aria-label="Help"><h4>Help</h4><a href="help.html">Help centre</a><a href="help.html#orders">Track order</a><a href="help.html#shipping">Shipping</a><a href="help.html#exchanges">Exchanges</a><a href="help.html#size">Size guide</a><a href="help.html#contact">Contact us</a></nav>
-    <nav aria-label="Company"><h4>Company</h4><a href="#bts">About us</a><a href="#bts">Behind the scenes</a><a href="#foot">Terms</a><a href="#foot">Privacy</a><button data-dark>Dark mode</button></nav>
+    <nav aria-label="Company"><h4>Company</h4><a href="#bts">About us</a><a href="#bts">Behind the scenes</a><a href="help.html#terms">Terms</a><a href="help.html#privacy">Privacy</a><button data-dark>Dark mode</button></nav>
   </div>
   <div class="pay"><span>We accept</span><div><i>UPI</i><i>VISA</i><i>Mastercard</i><i>RuPay</i><i>Net banking</i><i>COD</i></div></div>
   <div class="fbot mono"><span>Timezone: Asia / Kolkata (IST)</span><span>© 2026 Maverick · sample products and prices</span><span id="clock">&nbsp;</span></div>
@@ -573,6 +575,42 @@ body.dark .mark,:root[data-theme=dark] body:not(.light) .mark{background:linear-
   <div class="also"><span class="mono">OTHERS ALSO BOUGHT</span><div class="row2" id="also"></div></div>
   <div class="df"><details><summary>Add a note to your order</summary><textarea id="note" aria-label="Order note" placeholder="Order note"></textarea></details><div class="stt"><span>Subtotal</span><span class="mono" id="sub" style="font-size:14px">₹ 0</span></div><button class="bk" data-toast="This is a demo store: checkout is not connected">Checkout</button><small>Taxes included · shipping worked out at checkout</small></div>
 </aside>
+<div class="mdl" id="mdl" role="dialog" aria-modal="true" aria-labelledby="mdlh"><button class="x" data-close aria-label="Close">×</button><div id="mdlb"></div></div>
+<style>
+.mdl{position:fixed;inset:24px;margin:auto;width:min(560px,calc(100% - 32px));max-height:calc(100% - 48px);height:fit-content;overflow:auto;background:var(--bg);color:var(--ink);border-radius:16px;z-index:43;padding:32px 28px 28px;opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .3s,transform .3s}
+body.md .mdl{opacity:1;pointer-events:auto;transform:none}body.md .scrim{opacity:1;pointer-events:auto}
+.mdl>.x{position:absolute;right:14px;top:12px}
+.mdl h2{font-size:26px;font-weight:500;letter-spacing:-.02em;margin:0 0 6px}
+.mdl .lead{color:var(--mute);font-size:14px;margin:0 0 20px}
+.mdl form{display:grid;gap:12px}
+.mdl .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mdl label{display:grid;gap:5px;font-size:12.5px;color:var(--mute)}
+.mdl input,.mdl select,.mdl textarea{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1px solid var(--line,#ddd);border-radius:10px;padding:11px 12px;width:100%;box-sizing:border-box}
+.mdl input:focus,.mdl select:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.mdl form.tried input:invalid,.mdl form.tried select:invalid{border-color:#c0392b}
+.mdl .bk{width:100%;min-height:48px;font-size:14px;margin-top:6px}
+.mdl .err{color:#c0392b;font-size:13px;min-height:1em;margin:0}
+.mdl .sw{display:flex;gap:6px;margin-bottom:18px;border-bottom:1px solid var(--line,#e5e5e5)}
+.mdl .sw button{padding:10px 4px;margin-right:14px;font-size:14px;border-bottom:2px solid transparent;color:var(--mute)}
+.mdl .sw button.on{border-color:var(--ink);color:var(--ink)}
+.mdl .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line,#ddd);border-radius:10px;padding:12px;font-size:14px;color:var(--ink);cursor:pointer}
+.mdl .opt input{width:auto;margin-top:3px}.mdl .opt small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.mdl .opt:has(input:checked){border-color:var(--ink)}
+.mdl h3{font-size:13px;font-weight:500;margin:10px 0 0;text-transform:uppercase;letter-spacing:.08em}
+.mdl .sum{border-top:1px solid var(--line,#e5e5e5);margin-top:8px;padding-top:12px;display:grid;gap:6px;font-size:14px}
+.mdl .sum div{display:flex;justify-content:space-between}.mdl .sum .tot{font-weight:600;font-size:16px;padding-top:6px;border-top:1px solid var(--line,#e5e5e5)}
+.mdl .li{display:flex;gap:12px;align-items:center;font-size:13.5px;padding:6px 0}.mdl .li .th{width:48px;height:60px;background:#efefef;border-radius:6px;display:grid;place-items:center;overflow:hidden;flex:none}.mdl .li .th img,.mdl .li .th svg{width:90%;height:90%;object-fit:contain;mix-blend-mode:multiply}.mdl .li span{margin-left:auto}
+.mdl .ord{border:1px solid var(--line,#e5e5e5);border-radius:12px;padding:14px;margin-bottom:10px;font-size:14px}
+.mdl .ord b{font-weight:600}.mdl .ord .mono{font-size:12px;color:var(--mute)}
+.mdl .tag{display:inline-block;font-size:11.5px;padding:3px 9px;border-radius:99px;background:#e9f6ee;color:#1f7a45;margin-left:6px}
+.mdl .tag.cx{background:#f3e9e9;color:#a33}
+.mdl .lnk{text-decoration:underline;text-underline-offset:3px;font-size:13.5px}
+.mdl .wl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mdl .wl button{text-align:left;font-size:12.5px}.mdl .wl .th{aspect-ratio:3/4;background:#efefef;border-radius:8px;display:grid;place-items:center;margin-bottom:6px;overflow:hidden}.mdl .wl .th img,.mdl .wl .th svg{width:84%;height:84%;object-fit:contain;mix-blend-mode:multiply}
+.mdl .ok{width:54px;height:54px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:26px;margin-bottom:16px}
+.wsh{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;border:1px solid var(--line,#ddd);border-radius:99px;margin-top:10px;font-size:14px}
+.wsh.on{border-color:var(--ink)}
+@media(max-width:560px){.mdl{inset:0;width:100%;max-height:none;height:auto;border-radius:0;padding:28px 18px}.mdl .row{grid-template-columns:1fr}}
+</style>
 <div class="search" role="dialog" aria-label="Search">
   <div style="display:flex;gap:12px;align-items:center"><input id="q" placeholder="What are you looking for?" aria-label="Search products"><button class="x" data-close aria-label="Close search">×</button></div>
   <div class="chips" id="chips"></div><div class="res" id="res"></div>
@@ -676,9 +714,9 @@ function openPV(id){
  ${GAL.length>1?`<div class="look"><span>${p.w?`The ${p.w} look`:'On model'}</span><div>${GAL.map((g,i)=>`<button data-gi="${i}" class="${i?'':'on'} ${g.m?'m':''}" aria-label="${g.alt}" title="${g.alt}"><img src="${g.src}" alt=""></button>`).join('')}</div></div>`:''}<span class="crumb">Shop / ${KN[p.k]}${p.w?` · As worn by ${p.w}`:''}</span><h2>${p.n}</h2>
  <div class="pr mono">${inr(p.p)}<small>Inclusive of all taxes</small></div>
  <div class="cl" style="font-size:13.5px;color:var(--ink)"><i style="background:${p.col};width:14px;height:14px"></i>Colour: ${CN[p.col]||''}</div>
- <div class="szh"><span>Size</span><button data-toast="Our fits run oversized. Take your usual size for a loose fit, or size down for a closer one">Size guide</button></div>
+ <div class="szh"><span>Size</span><a href="help.html#size" style="text-decoration:underline;text-underline-offset:3px">Size guide</a></div>
  <div class="szs">${SZ(p).map((z,i)=>`<button data-psz="${z}" ${gone(p,i)?'disabled aria-label="'+z+' sold out"':''}>${z}</button>`).join('')}</div>
- ${cta}
+ ${cta}${window.mvWishBtn?mvWishBtn(p.id):''}
  <div class="pnote"><span>${p.t==='pre'?'Pre-order ships from 21 December':'In stock, dispatched within 2 days'}</span><span>Free shipping over ₹2,999</span><span>Cash on delivery available</span></div>
  <details open><summary>Description</summary><p>${DESC[p.k]}</p></details>
  <details><summary>Fit</summary><p>Oversized. Take your usual size for a loose fit, or one size down for a closer one.</p></details>
@@ -689,7 +727,7 @@ function openPV(id){
  closeAll();B.classList.add('pv');$('#pdp').scrollTop=0;$('.pdp .pb').scrollTop=0;
 }
 let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2400)};
-const B=document.body;const closeAll=()=>B.classList.remove('bag','find','mm','pv');
+const B=document.body;const closeAll=()=>B.classList.remove('bag','find','mm','pv','md');
 document.addEventListener('click',e=>{
  const t=e.target.closest('a,button');if(!t)return;const d=t.dataset;
  if(d.f){filter=(t.id==='filt'&&filter!=='all')?'all':d.f;grid();closeAll()}
@@ -745,7 +783,101 @@ tick();setInterval(tick,30000);
  else{const T=1900,t0=performance.now();const step=t=>{if(done)return;const x=Math.min(1,(t-t0)/T),e=1-Math.pow(1-x,3),v=Math.round(e*100);n.textContent=String(v).padStart(3,'0');lg.style.setProperty('--p',v+'%');glint(v);x<1?requestAnimationFrame(step):setTimeout(finish,250)};requestAnimationFrame(step);$('#skip').addEventListener('click',finish);pre.addEventListener('click',finish);setTimeout(finish,4000)}
 }
 grid();renderBag();
+(()=>{
+const KU='mv-users',KS='mv-session',KO='mv-orders',KW='mv-wish',KN='mv-news';
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mvrk:'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of 'mvrk:'+s)h=(h*31+c.charCodeAt(0))|0;return 'x'+h}}
+const me=()=>{const e=get(KS,null);return e?get(KU,{})[e]||null:null};
+const M=$('#mdl'),MB=$('#mdlb');
+const open=h=>{closeAll();MB.innerHTML=h;B.classList.add('md');M.scrollTop=0;setTimeout(()=>{const f=M.querySelector('input,button.bk');f&&f.focus()},250)};
+const oldClose=closeAll;
+// extend closeAll so the modal closes with the others
+window.addEventListener('keydown',e=>{if(e.key==='Escape')B.classList.remove('md')});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-close],#scrim');if(t)B.classList.remove('md')},true);
+const SHIPFREE=2999,STD=149,EXP=299;
+const total=()=>bag.reduce((a,i)=>a+i.q*P.find(p=>p.id===i.id).p,0);
+const STATES=['Andaman and Nicobar Islands','Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chandigarh','Chhattisgarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu and Kashmir','Jharkhand','Karnataka','Kerala','Ladakh','Lakshadweep','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Puducherry','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal'];
+const fmtD=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
+window.mvStatus=o=>{if(o.cancelled)return 'Cancelled';const d=(Date.now()-o.at)/864e5;const pre=o.items.some(i=>(P.find(p=>p.id===i.id)||{}).t==='pre');if(pre&&Date.now()<o.ship)return 'Pre-order confirmed';const s=(Date.now()-(pre?o.ship:o.at))/864e5/(o.fast?2:6);return s<.2?'Confirmed':s<.4?'Packed':s<.8?'Shipped':s<1?'Out for delivery':'Delivered'};
+function lines(items){return items.map(i=>{const p=P.find(x=>x.id===i.id);return p?`<div class="li"><div class="th">${pim(p)}</div><div>${esc(p.n)}<br><small style="color:var(--mute)">Size ${esc(i.sz)} · Qty ${i.q}</small></div><span class="mono">${inr(p.p*i.q)}</span></div>`:''}).join('')}
+// ---------- account ----------
+function authView(mode='in',msg=''){open(`<h2 id="mdlh">${mode==='in'?'Welcome back':'Join Maverick'}</h2><p class="lead">${mode==='in'?'Sign in to see your orders and saved pieces.':'Create an account to check out faster and track every order.'}</p>
+<div class="sw"><button data-av="in" class="${mode==='in'?'on':''}">Sign in</button><button data-av="up" class="${mode==='up'?'on':''}">Create account</button></div>
+<form id="authf" novalidate>${mode==='up'?'<label>Full name<input name="n" required autocomplete="name" placeholder="Your name"></label>':''}
+<label>Email<input name="e" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+<label>Password<input name="p" type="password" required minlength="6" autocomplete="${mode==='in'?'current':'new'}-password" placeholder="At least 6 characters"></label>
+<p class="err" id="aerr">${esc(msg)}</p><button class="bk" type="submit">${mode==='in'?'Sign in':'Create account'}</button></form>`);M.dataset.mode=mode}
+async function onAuth(f){const n=(f.n?f.n.value:'').trim(),e=f.e.value.trim().toLowerCase(),p=f.p.value,err=$('#aerr');
+ if(M.dataset.mode==='up'&&n.length<2){err.textContent='Please enter your name.';return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){err.textContent='Please enter a valid email.';return}
+ if(p.length<6){err.textContent='Password needs at least 6 characters.';return}
+ const U=get(KU,{}),h=await hash(p);
+ if(M.dataset.mode==='up'){if(U[e]){err.textContent='An account with this email already exists. Sign in instead.';return}U[e]={n,e,h,at:Date.now()};put(KU,U)}
+ else{if(!U[e]||U[e].h!==h){err.textContent='Email or password is incorrect.';return}}
+ put(KS,e);hdrUser();toast(M.dataset.mode==='up'?`Welcome to the Pack, ${n.split(' ')[0]}`:`Signed in as ${U[e].n.split(' ')[0]}`);
+ if(M.dataset.next==='ck'){M.dataset.next='';checkout()}else account()}
+function account(){const u=me();if(!u)return authView();const O=get(KO,[]).filter(o=>o.email===u.e).sort((a,b)=>b.at-a.at),W=get(KW,[]).map(id=>P.find(p=>p.id===id)).filter(Boolean);
+ open(`<h2 id="mdlh">Hi, ${esc(u.n.split(' ')[0])}</h2><p class="lead">${esc(u.e)}</p>
+<h3>Your orders</h3>${O.length?O.map(o=>{const s=mvStatus(o);return `<div class="ord"><b>${o.id}</b><span class="tag ${s==='Cancelled'?'cx':''}">${s}</span><br><span class="mono">${fmtD(o.at)} · ${o.items.reduce((a,i)=>a+i.q,0)} item(s) · ${inr(o.total)}</span>${lines(o.items)}<div style="display:flex;gap:16px;margin-top:6px"><a class="lnk" href="help.html?order=${o.id}#orders">Track order</a>${['Confirmed','Pre-order confirmed'].includes(s)?`<button class="lnk" data-cx="${o.id}">Cancel order</button>`:''}</div></div>`}).join(''):'<p class="lead" style="margin:8px 0 0">No orders yet.</p>'}
+<h3 style="margin-bottom:10px">Saved pieces</h3>${W.length?`<div class="wl">${W.map(p=>`<button data-pv="${p.id}"><div class="th">${pim(p)}</div>${esc(p.n)}<br><span class="mono">${inr(p.p)}</span></button>`).join('')}</div>`:'<p class="lead" style="margin:0">Tap “Save” on any piece to keep it here.</p>'}
+<button class="bk" data-out style="margin-top:22px;background:transparent!important;color:var(--ink);border:1px solid var(--ink)">Sign out</button>`)}
+function hdrUser(){const u=me(),b=$('#acctb');if(b)b.textContent=u?u.n.split(' ')[0]:'Log in';const m=$('#macct');if(m)m.lastChild.textContent=u?'My account':'Log in'}
+// ---------- checkout ----------
+function checkout(){if(!bag.length){toast('Your bag is empty');return}const u=me(),last=u&&get(KO,[]).filter(o=>o.email===u.e).pop(),a=last?last.addr:{};
+ const sub=total();
+ open(`<h2 id="mdlh">Checkout</h2><p class="lead">${u?`Signed in as ${esc(u.e)}`:`Have an account? <button class="lnk" data-ckin>Sign in</button> for faster checkout.`}</p>
+<form id="ckf" novalidate>
+<h3>Contact</h3><div class="row"><label>Email<input name="email" type="email" required autocomplete="email" value="${esc(u?u.e:'')}" placeholder="you@example.com"></label><label>Phone<input name="ph" type="tel" required autocomplete="tel" inputmode="numeric" maxlength="10" value="${esc(a.ph||'')}" placeholder="10-digit mobile"></label></div>
+<h3>Delivery address</h3><label>Full name<input name="n" required autocomplete="name" value="${esc(a.n||(u?u.n:''))}"></label>
+<label>House, street, area<input name="l1" required autocomplete="address-line1" value="${esc(a.l1||'')}"></label>
+<div class="row"><label>City<input name="c" required autocomplete="address-level2" value="${esc(a.c||'')}"></label><label>PIN code<input name="pin" required inputmode="numeric" maxlength="6" autocomplete="postal-code" value="${esc(a.pin||'')}" placeholder="6 digits"></label></div>
+<label>State<select name="st" required><option value="">Choose a state</option>${STATES.map(s=>`<option ${a.st===s?'selected':''}>${s}</option>`).join('')}</select></label>
+<h3>Delivery</h3><label class="opt"><input type="radio" name="sh" value="std" checked><div>Standard · 3 to 6 days<small>${sub>=SHIPFREE?'Free':inr(STD)+' · free over '+inr(SHIPFREE)}</small></div></label><label class="opt"><input type="radio" name="sh" value="exp"><div>Express · 1 to 2 days<small>${inr(EXP)}</small></div></label>
+<h3>Payment</h3><label class="opt"><input type="radio" name="pay" value="Cash on delivery" checked><div>Cash on delivery<small>Pay in cash when your order arrives.</small></div></label><label class="opt"><input type="radio" name="pay" value="UPI on delivery"><div>UPI on delivery<small>Scan and pay with any UPI app at your door.</small></div></label>
+<div class="sum" id="cksum"></div><p class="err" id="ckerr"></p><button class="bk" type="submit" id="ckgo">Place order</button></form>`);sumUp()}
+function sumUp(){const f=$('#ckf');if(!f)return;const sub=total(),sh=f.sh.value==='exp'?EXP:sub>=SHIPFREE?0:STD;$('#cksum').innerHTML=lines(bag)+`<div><span>Subtotal</span><span class="mono">${inr(sub)}</span></div><div><span>Delivery</span><span class="mono">${sh?inr(sh):'Free'}</span></div><div class="tot"><span>Total</span><span class="mono">${inr(sub+sh)}</span></div><small style="color:var(--mute)">Taxes included</small>`;$('#ckgo').textContent='Place order · '+inr(sub+sh)}
+function placeOrder(f){const v=k=>f[k].value.trim(),err=$('#ckerr');const ph=v('ph').replace(/\D/g,'');
+ const bad=!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))?'Please enter a valid email.':!/^[6-9]\d{9}$/.test(ph)?'Please enter a valid 10-digit Indian mobile number.':v('n').length<2?'Please enter the full name for delivery.':v('l1').length<5?'Please enter your full street address.':v('c').length<2?'Please enter your city.':!/^[1-9]\d{5}$/.test(v('pin'))?'Please enter a valid 6-digit PIN code.':!v('st')?'Please choose your state.':'';
+ if(bad){err.textContent=bad;return}
+ const sub=total(),sh=f.sh.value==='exp'?EXP:sub>=SHIPFREE?0:STD,O=get(KO,[]);
+ let id;do{id='MV-'+(100000+Math.floor(Math.random()*900000))}while(O.some(o=>o.id===id));
+ const pre=bag.some(i=>(P.find(p=>p.id===i.id)||{}).t==='pre');const at=Date.now();const ship=pre?Math.max(at,new Date('2026-12-21T00:00:00+05:30').getTime()):at;
+ const o={id,at,ship,email:v('email').toLowerCase(),addr:{n:v('n'),l1:v('l1'),c:v('c'),pin:v('pin'),st:v('st'),ph},items:bag.map(i=>({id:i.id,sz:i.sz||defSz(P.find(p=>p.id===i.id)),q:i.q})),sub,sh,total:sub+sh,pay:f.pay.value,fast:f.sh.value==='exp',note:($('#note')||{}).value||''};
+ O.push(o);put(KO,O);bag.length=0;renderBag();if($('#note'))$('#note').value='';
+ const eta=new Date(ship+(o.fast?2:6)*864e5);
+ open(`<div class="ok">✓</div><h2 id="mdlh">Order placed</h2><p class="lead">Thank you, ${esc(o.addr.n.split(' ')[0])}. Your order number is <b style="color:var(--ink)">${id}</b>. Keep it to track your order.</p>
+${lines(o.items)}<div class="sum"><div><span>Delivery to</span><span style="text-align:right">${esc(o.addr.l1)}, ${esc(o.addr.c)} ${esc(o.addr.pin)}</span></div><div><span>Payment</span><span>${esc(o.pay)}</span></div><div><span>${pre?'Ships from':'Arrives by'}</span><span>${pre?fmtD(ship):fmtD(eta)}</span></div><div class="tot"><span>Total</span><span class="mono">${inr(o.total)}</span></div></div>
+<a class="bk" href="help.html?order=${id}#orders" style="display:grid;place-items:center;margin-top:16px">Track this order</a><button class="lnk" data-close style="margin:14px auto 0;display:block">Continue shopping</button>`)}
+// ---------- wishlist ----------
+window.mvWishBtn=id=>{const on=get(KW,[]).includes(id);return `<button class="wsh ${on?'on':''}" data-wish="${id}" aria-pressed="${on}">${on?'♥ Saved':'♡ Save for later'}</button>`};
+// ---------- wiring ----------
+const ck=$('.df .bk');if(ck){ck.removeAttribute('data-toast');ck.id='ckb'}
+const lb=$('.lg');if(lb){lb.removeAttribute('data-toast');lb.id='acctb'}
+const mn=$('.mnav');if(mn&&!$('#macct')){const a=document.createElement('a');a.href='#account';a.id='macct';a.innerHTML='<span class="mono">✦</span>Log in';mn.appendChild(a)}
+hdrUser();
+document.addEventListener('click',e=>{const t=e.target.closest('a,button');if(!t)return;const d=t.dataset;
+ if(t.id==='acctb'||t.id==='macct'){e.preventDefault();account()}
+ else if(t.id==='ckb'){e.preventDefault();checkout()}
+ else if(d.av){authView(d.av)}
+ else if('ckin' in d){authView('in');M.dataset.next='ck'}
+ else if('out' in d){localStorage.removeItem(KS);hdrUser();B.classList.remove('md');toast('Signed out')}
+ else if(d.cx){if(!confirm('Cancel order '+d.cx+'?'))return;const O=get(KO,[]),o=O.find(x=>x.id===d.cx);if(o){o.cancelled=Date.now();put(KO,O);toast('Order '+d.cx+' cancelled');account()}}
+ else if(d.wish){const id=+d.wish,W=get(KW,[]),i=W.indexOf(id);i<0?W.push(id):W.splice(i,1);put(KW,W);const on=i<0;t.classList.toggle('on',on);t.setAttribute('aria-pressed',on);t.textContent=on?'♥ Saved':'♡ Save for later';toast(on?'Saved to your account':'Removed from saved')}
+ else if(d.pv&&t.closest('.mdl'))B.classList.remove('md');
+});
+M.addEventListener('submit',e=>{e.preventDefault();e.target.classList.add('tried');if(e.target.id==='authf')onAuth(e.target);if(e.target.id==='ckf')placeOrder(e.target)});
+M.addEventListener('change',e=>{if(e.target.name==='sh')sumUp()});
+M.addEventListener('input',e=>{if(['ph','pin'].includes(e.target.name))e.target.value=e.target.value.replace(/\D/g,'');const r=M.querySelector('.err');if(r)r.textContent=''});
+// newsletter: really keep the signup
+const nf=$('#nlf');if(nf){const c=nf.cloneNode(true);nf.replaceWith(c);c.addEventListener('submit',e=>{e.preventDefault();const em=$('#email').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){$('#ok').textContent='Please enter a valid email.';return}const N=get(KN,[]);if(N.includes(em)){$('#ok').textContent="You're already in the Pack."}else{N.push(em);put(KN,N);$('#ok').textContent="You're in. We'll write before the next drop."}$('#email').value=''})}
+if(location.hash==='#account')setTimeout(account,600);
+})();
 }
 </script>
+
+
+
 </body>
 </html>
