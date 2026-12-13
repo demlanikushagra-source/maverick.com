@@ -482,6 +482,39 @@ body.dark .mark,:root[data-theme=dark] body:not(.light) .mark{background:linear-
 @keyframes rise3d{from{transform:translateZ(-500px) rotateX(30deg);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.hero .slide,.hero .slide.off{transform:none;transition:opacity .4s}.slide.on *{animation:none!important}}
 .hero.paused .slide.on .cc,.hero.paused .slide.on .six img,.hero.paused .slide.on .kb,.hero.paused .slide.on .solotag{animation-play-state:paused}
+
+/* ---------- 3D product images ---------- */
+.im.st,.ccard .im{background:radial-gradient(120% 90% at 50% 28%,#fff 0%,#f3f3f3 50%,#e2e2e2 100%)!important}
+.pc{perspective:1200px}
+.im.st{transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.im.st.tilt{transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .12s linear}
+.im.st::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:radial-gradient(55% 45% at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.42),transparent 70%);opacity:0;transition:opacity .4s}
+.im.st.tilt::after{opacity:1}
+.im.st .pvl,.ccard .im{perspective:900px}
+.im.st img.mo{z-index:2}
+.g3{position:relative;z-index:1;display:block;width:86%;height:86%;transform-style:preserve-3d;animation:float3d 9s ease-in-out infinite;animation-delay:calc(var(--k,0) * -9s);will-change:transform}
+.g3 img.ph.cut{display:block;width:100%!important;height:100%!important;object-fit:contain;mix-blend-mode:normal!important;transform:none!important;filter:drop-shadow(0 16px 14px rgba(0,0,0,.15)) drop-shadow(0 3px 4px rgba(0,0,0,.10))}
+.im.st .pvl::before,.ccard .im::before{content:"";position:absolute;left:50%;bottom:6%;width:58%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.32),rgba(0,0,0,0));filter:blur(4px);transform:translateX(-50%);animation:shadow3d 9s ease-in-out infinite;animation-delay:calc(var(--k,0) * -9s);pointer-events:none}
+.ccard .im{position:relative}
+.cat .ccard .im .g3{width:84%;height:70%}
+.cat .ccard .im::before{bottom:30%;width:52%;height:6%}
+@keyframes float3d{0%,100%{transform:translate3d(0,0,0) rotateY(-13deg) rotateX(4deg)}50%{transform:translate3d(0,-12px,34px) rotateY(13deg) rotateX(-3deg)}}
+@keyframes shadow3d{0%,100%{transform:translateX(-50%) scale(1);opacity:.8}50%{transform:translateX(-50%) scale(.82);opacity:.5}}
+@media(hover:hover) and (min-width:821px){
+ .web .g3::after{content:"";position:absolute;inset:0;-webkit-mask:var(--cut) center/contain no-repeat;mask:var(--cut) center/contain no-repeat;background:linear-gradient(100deg,transparent 36%,rgba(255,255,255,.5) 50%,transparent 64%);background-size:300% 100%;mix-blend-mode:soft-light;animation:sheen3d 9s ease-in-out infinite;animation-delay:inherit;pointer-events:none}
+}
+@keyframes sheen3d{0%,100%{background-position:88% 0}50%{background-position:12% 0}}
+.im.st:not(.in3) .g3,.im.st:not(.in3) .g3::after,.im.st:not(.in3) .pvl::before,.ccard .im:not(.in3) .g3,.ccard .im:not(.in3) .g3::after,.ccard .im:not(.in3)::before{animation-play-state:paused}
+/* product page 3D viewer */
+.pdp .pg{background:radial-gradient(110% 80% at 50% 30%,#fff 0%,#f2f2f2 55%,#e0e0e0 100%);perspective:1100px;touch-action:pan-y}
+.pdp .pg>img.cut{mix-blend-mode:normal;filter:drop-shadow(0 24px 22px rgba(0,0,0,.17)) drop-shadow(0 4px 6px rgba(0,0,0,.1));will-change:transform}
+#pg3d{position:absolute;inset:0;width:100%;height:100%;display:none;z-index:1;cursor:grab;will-change:transform}
+#pg3d:active{cursor:grabbing}
+.pg.on3d #pg3d{display:block}.pg.on3d>#pgm{visibility:hidden}
+.pdp .pg .badge{z-index:3}
+.hint3d{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;background:rgba(255,255,255,.9);color:#111;border-radius:99px;padding:7px 14px;font-size:12px;letter-spacing:.02em;box-shadow:0 4px 14px rgba(0,0,0,.08);pointer-events:none;transition:opacity .5s;white-space:nowrap}
+.pg.moved .hint3d,.pg.pgmo .hint3d{opacity:0}
+@media(prefers-reduced-motion:reduce){.g3,.g3::after,.im.st .pvl::before,.ccard .im::before{animation:none!important}}
 </style>
 </head>
 <body class="pre-on">
@@ -701,10 +734,17 @@ const P=[
 ];
 const gv=(s,c,cls='')=>`<svg class="${cls}" viewBox="0 0 200 220" style="color:${c}" aria-hidden="true"><use href="#${s}"/></svg>`;
 const pim=(p,cls='')=>`<img class="ph ${cls}" src="${p.img}" alt="${p.n}" loading="lazy" width="900" height="1200">`;
+const cutOf=s=>s.replace('img/','img/cut/').replace('.jpg','.webp');
+const g3=(src,alt)=>`<span class="g3" style="--cut:url(${cutOf(src)})"><img class="ph cut" src="${cutOf(src)}" alt="${alt}" loading="lazy" width="900" height="1200"></span>`;
+var io3=null;if(/^https?:/.test(location.protocol))document.documentElement.classList.add('web');
+function watch3d(root){root=root||document;const els=root.querySelectorAll('.im.st,.ccard .im');
+ if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in3'));return}
+ io3=io3||new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle('in3',en.isIntersecting)),{rootMargin:'160px'});
+ els.forEach(e=>io3.observe(e))}
 let filter='all',bag=[],showAll=false;
 try{bag=JSON.parse(localStorage.getItem('mvrk-bag')||'[]').filter(i=>P.some(p=>p.id===i.id))}catch(e){}
 
-$('#cards').innerHTML=[['Tops','img/jersey.jpg','tee','c1'],['Bottoms','img/swirlpants.jpg','bottom','c2'],['Jackets','img/swirljacket.jpg','jacket','c3'],['Hoodies','img/starhoodie.jpg','hoodie','c4']].map(([l,src,k,cl])=>`<a class="ccard ${cl}" href="#arrivals" data-f="${k}"><div class="im"><img class="ph" src="${src}" alt="${l}" loading="lazy"></div><div class="lb"><span>${l}<small>${P.filter(p=>p.k===k).length} pieces</small></span></div></a>`).join('');
+$('#cards').innerHTML=[['Tops','img/jersey.jpg','tee','c1'],['Bottoms','img/swirlpants.jpg','bottom','c2'],['Jackets','img/swirljacket.jpg','jacket','c3'],['Hoodies','img/starhoodie.jpg','hoodie','c4']].map(([l,src,k,cl])=>`<a class="ccard ${cl}" href="#arrivals" data-f="${k}"><div class="im" style="--k:${cl.slice(1)*.29}">${g3(src,l)}</div><div class="lb"><span>${l}<small>${P.filter(p=>p.k===k).length} pieces</small></span></div></a>`).join('');watch3d($('#cards'));
 
 const CN={'#d9d9d6':'Bone and black','#141416':'Black','#bcd3e6':'Ice blue','#f3f3f5':'White','#a9abaf':'Heather grey','#ff8a1f':'Ember orange','#ececef':'Off white','#cbbfb3':'Sand','#1f3bff':'Cobalt','#e6e4de':'Bone','#8e9196':'Dusk grey'};
 const SZ=p=>p.k==='bottom'?['28','30','32','34','36']:['XS','S','M','L','XL','XXL'];
@@ -714,17 +754,17 @@ const badge=p=>p.t==='pre'?'<span class="badge">Pre-order</span>':p.t==='out'?'<
 const CHAR={Rogue:'char1',Nova:'char2',Orbit:'char3',Seven:'char4',Shade:'char5',Drift:'char6'};
 const MOD={1:['static'],2:['tank',3],3:['tank',2],4:['hoodie'],5:['bluetee'],6:['bonetee'],7:['wind',14],8:['ash'],9:['swirl',10],10:['swirl',9],11:['star',12],12:['star',11],13:['jersey'],14:['wind',7],15:['muscle',17],16:['funnel'],17:['muscle',15]};
 const mimg=p=>p.w&&CHAR[p.w]?`img/${CHAR[p.w]}.jpg`:MOD[p.id]?`img/m-${MOD[p.id][0]}.jpg`:'';
-const stand=p=>`<div class="im st"><a class="pvl" href="#p${p.id}" data-pv="${p.id}" aria-label="View ${p.n}">${pim(p,'g1')}${mimg(p)?`<img class="mo" src="${mimg(p)}" alt="" loading="lazy">`:''}</a>${badge(p)}${p.t==='out'?'':`<div class="qa"><span>Quick add</span><div>${SZ(p).map((z,i)=>`<button data-add="${p.id}" data-sz="${z}" ${gone(p,i)?'disabled':''} aria-label="Add ${p.n} size ${z}">${z}</button>`).join('')}</div></div>`}</div>`;
+const stand=p=>`<div class="im st"><a class="pvl" href="#p${p.id}" data-pv="${p.id}" aria-label="View ${p.n}" style="--k:${((p.id*37)%100)/100}">${g3(p.img,p.n)}${mimg(p)?`<img class="mo" src="${mimg(p)}" alt="" loading="lazy">`:''}</a>${badge(p)}${p.t==='out'?'':`<div class="qa"><span>Quick add</span><div>${SZ(p).map((z,i)=>`<button data-add="${p.id}" data-sz="${z}" ${gone(p,i)?'disabled':''} aria-label="Add ${p.n} size ${z}">${z}</button>`).join('')}</div></div>`}</div>`;
 const info=p=>`<div class="pi"><div><h3><a href="#p${p.id}" data-pv="${p.id}">${p.n}</a></h3><span class="mono">${inr(p.p)}${p.t==='out'?'<span class="so">SOLD OUT</span>':''}</span><span class="cl"><i style="background:${p.col}"></i>${CN[p.col]||''}${p.w?` · Worn by ${p.w}`:''}</span></div><button class="plus" data-pv="${p.id}" aria-label="Choose a size for ${p.n}">+</button></div>`;
 function grid(){
  const L=P.filter(p=>filter==='all'||p.k===filter||p.g===filter||(filter==='cast'&&p.w));
  const V=(filter==='all'&&!showAll)?L.slice(0,12):L;
  $('#more').hidden=!(filter==='all'&&!showAll&&L.length>12);
- $('#grid').innerHTML=V.map(p=>`<article class="pc">${stand(p)}${info(p)}</article>`).join('');
+ $('#grid').innerHTML=V.map(p=>`<article class="pc">${stand(p)}${info(p)}</article>`).join('');watch3d($('#grid'));
  $('#filt').textContent=filter==='all'?'Discover':'Show all';
 }
 const F=P.find(x=>x.id===9);
-$('#fpro').innerHTML=`${stand({...F,t:''})}${info(F)}<a class="see arr" href="#arrivals">See the piece</a>`;
+$('#fpro').innerHTML=`${stand({...F,t:''})}${info(F)}<a class="see arr" href="#arrivals">See the piece</a>`;watch3d($('#fpro'));
 const fc=[['swirljacket','#e6e8ec'],['starhoodie','#efe9df'],['jersey','#d9dde3'],['starpants','#e4e1da'],['windbreaker','#dfe6ee'],['orangeshorts','#ece8e1'],['swirlpants','#d5d9d2'],['funnelsweat','#e6e2ec'],['muscletee','#cfd6de'],['jacket','#d9dde3'],['bluetee','#efe9df'],['cargo','#e4e1da'],['hoodie','#c9ced6'],['tank','#dfe6ee'],['shorts','#ece8e1'],['bonetee','#d5d9d2'],['ashhoodie','#e6e2ec']];
 $('#feed').innerHTML=fc.map(([f,bg])=>{const p=P.find(x=>x.img==='img/'+f+'.jpg');return `<a href="#arrivals" ${p?`data-pv="${p.id}"`:""} class="fi" style="background:${bg}" aria-label="${p?p.n:''}"><img class="ph" src="img/${f}.jpg" alt="${p?p.n:''}" loading="lazy"><span class="fcap">${p?p.n:''}</span></a>`}).join('');
 
@@ -752,6 +792,100 @@ $('#q').addEventListener('input',e=>search(e.target.value));
 const DESC={jacket:'Boxy track jacket in a crisp nylon shell with a soft mesh lining. Two-way front zip, elastic cuffs and the Maverick star on the chest.',hoodie:'Heavyweight 420 gsm loopback fleece, garment dyed and pre-washed so it keeps its shape. Dropped shoulders and a double-layer hood.',tee:'Oversized fit in 240 gsm combed cotton. Rib collar, dropped shoulders and a boxy length that sits at the hip.',bottom:'Relaxed wide leg with an elastic waist and drawcord, deep side pockets and a hem that pools over sneakers.'};
 const KN={jacket:'Jackets',hoodie:'Hoodies',tee:'Tees & tops',bottom:'Bottoms'};
 let pvSel='';
+
+const V3=(()=>{
+ const cv=document.createElement('canvas');cv.id='pg3d';cv.setAttribute('aria-hidden','true');
+ const cur={x:0,y:0},tgt={x:0,y:0},u={},still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ let gl=null,ok=false,ready=false,run=false,host=null,el=null,act=0,drag=null,key='';
+ try{gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:true})}catch(e){}
+ const VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+ const FS=`precision mediump float;varying vec2 v;uniform sampler2D C,D;uniform vec2 M;uniform vec4 F;uniform float S;const float P=.16;
+ vec2 pd(vec2 q){return (q+P)/(1.+2.*P);}
+ float dp(vec2 q){return texture2D(D,pd(q)).r;}
+ void main(){vec2 u=(v-F.zw)/F.xy;
+  if(u.x<-P||u.y<-P||u.x>1.+P||u.y>1.+P){gl_FragColor=vec4(0.);return;}
+  vec2 q=u;
+  for(int i=0;i<6;i++){q=u-M*S*(dp(q)-.4);}
+  vec4 c=(q.x<0.||q.y<0.||q.x>1.||q.y>1.)?vec4(0.):texture2D(C,q);
+  float e=1./180.;float dx=dp(q+vec2(e,0.))-dp(q-vec2(e,0.)),dy=dp(q+vec2(0.,e))-dp(q-vec2(0.,e));
+  vec3 n=normalize(vec3(-dx*2.4,-dy*2.4,1.));vec3 L=normalize(vec3(.3+M.x*.7,.55-M.y*.5,1.));
+  float df=.8+.27*max(dot(n,L),0.);float sp=pow(max(dot(reflect(-L,n),vec3(0.,0.,1.)),0.),30.)*.13;
+  vec3 col=c.rgb*df+vec3(sp*c.a);
+  vec2 so=u+vec2(M.x*.04,.035-M.y*.015);
+  float sh=texture2D(D,pd(so)).g*.34;
+  float a=c.a+(1.-c.a)*sh;gl_FragColor=vec4(min(col,vec3(a)),a);}`;
+ function tex(i){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);
+  [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v));return t}
+ if(gl){try{
+  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error('link');gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+  ['M','F','S','C','D'].forEach(k=>u[k]=gl.getUniformLocation(pr,k));gl.uniform1i(u.C,0);gl.uniform1i(u.D,1);gl.uniform1f(u.S,.07);
+  u.tc=tex(0);u.td=tex(1);ok=true}catch(e){ok=false}}
+ function blur(a,w,h,r,n){let s=a;for(let k=0;k<n;k++){const t=new Float32Array(a.length),q=new Float32Array(a.length),d=2*r+1;
+  for(let y=0;y<h;y++){const o=y*w;let acc=0;for(let x=-r;x<=r;x++)acc+=s[o+Math.min(w-1,Math.max(0,x))];
+   for(let x=0;x<w;x++){t[o+x]=acc/d;acc+=s[o+Math.min(w-1,x+r+1)]-s[o+Math.max(0,x-r)]}}
+  for(let x=0;x<w;x++){let acc=0;for(let y=-r;y<=r;y++)acc+=t[Math.min(h-1,Math.max(0,y))*w+x];
+   for(let y=0;y<h;y++){q[y*w+x]=acc/d;acc+=t[Math.min(h-1,y+r+1)*w+x]-t[Math.max(0,y-r)*w+x]}}s=q}return s}
+ function depth(im){const iw=180,ih=240,px=Math.round(iw*.16),py=Math.round(ih*.16),w=iw+2*px,h=ih+2*py,c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,px,py,iw,ih);
+  const id=x.getImageData(0,0,w,h),p=id.data,N=w*h,A=new Float32Array(N),D=new Float32Array(N);
+  for(let i=0;i<N;i++){A[i]=p[i*4+3]/255;D[i]=A[i]>.5?1e6:0}
+  for(let y=0;y<h;y++)for(let X=0;X<w;X++){const i=y*w+X;if(!D[i])continue;
+   D[i]=Math.min(D[i],X?D[i-1]+3:3,y?D[i-w]+3:3,X&&y?D[i-w-1]+4:4,X<w-1&&y?D[i-w+1]+4:4)}
+  for(let y=h-1;y>=0;y--)for(let X=w-1;X>=0;X--){const i=y*w+X;if(!D[i])continue;
+   D[i]=Math.min(D[i],X<w-1?D[i+1]+3:3,y<h-1?D[i+w]+3:3,X<w-1&&y<h-1?D[i+w+1]+4:4,X&&y<h-1?D[i+w-1]+4:4)}
+  let mx=1;for(let i=0;i<N;i++)if(D[i]>mx)mx=D[i];
+  for(let i=0;i<N;i++){const t=Math.min(D[i]/mx,1);D[i]=.65*Math.sqrt(1-(1-t)*(1-t))+.35*t}
+  const Db=blur(D,w,h,2,2),Sb=blur(A,w,h,6,3);
+  for(let i=0;i<N;i++){p[i*4]=Math.round(Db[i]*255);p[i*4+1]=Math.round(Sb[i]*255);p[i*4+2]=0;p[i*4+3]=255}
+  x.putImageData(id,0,0);return c}
+ function size(){if(!host)return;const d=Math.min(devicePixelRatio||1,2),w=cv.offsetWidth,h=cv.offsetHeight;if(!w||!h)return;
+  const W=Math.round(w*d),H=Math.round(h*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  if(ok){gl.viewport(0,0,W,H);const bx=.09*w,by=.07*h,bw=.82*w,bh=.86*h;let iw,ih,x0,y0;
+   if(bw/bh>.75){ih=bh;iw=bh*.75;x0=bx+(bw-iw)/2;y0=by}else{iw=bw;ih=bw/.75;x0=bx;y0=by+(bh-ih)/2}
+   gl.uniform4f(u.F,iw/w,ih/h,x0/w,(h-y0-ih)/h)}}
+ function use(on){if(!host)return;host.classList.toggle('on3d',on);el=on?cv:host.querySelector('#pgm');if(on)size()}
+ function load(src){ready=false;use(false);if(!ok)return;const k=src;key=k;const im=new Image();
+  im.onload=()=>{if(key!==k)return;try{
+   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,u.tc);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+   gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,u.td);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,depth(im));
+   ready=true;use(true)}catch(e){use(false)}};
+  im.src=src}
+ function loop(t){if(!run||!B.classList.contains('pv')){run=false;return}
+  if(!drag&&!still&&performance.now()-act>2600){const s=t/1000;tgt.x=Math.sin(s*.5)*.55;tgt.y=Math.sin(s*.77)*.15}
+  cur.x+=(tgt.x-cur.x)*.075;cur.y+=(tgt.y-cur.y)*.075;
+  if(el&&!el.classList.contains('model'))el.style.transform=`rotateY(${(cur.x*14).toFixed(2)}deg) rotateX(${(-cur.y*9).toFixed(2)}deg)`;
+  if(ready&&host&&host.classList.contains('on3d')){gl.uniform2f(u.M,Math.max(-1,Math.min(1,cur.x)),Math.max(-1,Math.min(1,cur.y)));
+   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+  requestAnimationFrame(loop)}
+ function start(){if(!run){run=true;requestAnimationFrame(loop)}}
+ function show(g){if(!host)return;host.classList.toggle('pgmo',!!g.m);const m=host.querySelector('#pgm');
+  if(g.m){key='';ready=false;host.classList.remove('on3d');el=null;if(m)m.style.transform='';return}
+  el=m;cur.x=still?0:-1.3;load(cutOf(g.src));start()}
+ function mount(g){host=$('#pdp .pg');if(!host)return;host.appendChild(cv);act=0;show(g)}
+ const PD=$('#pdp');
+ PD.addEventListener('pointermove',e=>{if(!host||!host.contains(e.target))return;const r=host.getBoundingClientRect();
+  if(drag){tgt.x=Math.max(-1.2,Math.min(1.2,drag.x+(e.clientX-drag.cx)/(r.width*.45)));tgt.y=Math.max(-1,Math.min(1,drag.y+(e.clientY-drag.cy)/(r.height*.7)))}
+  else if(e.pointerType==='mouse'){tgt.x=((e.clientX-r.left)/r.width-.5)*2;tgt.y=((e.clientY-r.top)/r.height-.5)*2}
+  else return;act=performance.now();host.classList.add('moved')},{passive:true});
+ PD.addEventListener('pointerdown',e=>{if(!host||!host.contains(e.target)||e.target.closest('button,a'))return;drag={x:tgt.x,y:tgt.y,cx:e.clientX,cy:e.clientY};act=performance.now()});
+ addEventListener('pointerup',()=>{if(drag){drag=null;act=performance.now()}});addEventListener('pointercancel',()=>{drag=null});
+ addEventListener('resize',()=>{if(run)size()});
+ return {mount,show,set(x,y){tgt.x=cur.x=x;tgt.y=cur.y=y;act=performance.now()+1e9},get gl(){return ok&&ready}};
+})();
+
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let tl=null;
+ const off=()=>{if(tl){tl.classList.remove('tilt');tl=null}};
+ document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const s=e.target.closest&&e.target.closest('.im.st');
+  if(s!==tl)off();if(!s)return;const r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  s.style.setProperty('--ry',(x*12).toFixed(2)+'deg');s.style.setProperty('--rx',(-y*10).toFixed(2)+'deg');
+  s.style.setProperty('--gx',((x+.5)*100).toFixed(1)+'%');s.style.setProperty('--gy',((y+.5)*100).toFixed(1)+'%');s.classList.add('tilt');tl=s},{passive:true});
+ document.addEventListener('pointerout',e=>{if(!e.relatedTarget)off()});}
 let GAL=[];
 const LOOK={Rogue:[18,20],Nova:[19,20],Orbit:[21,20],Seven:[22,20],Shade:[23,20],Drift:[24,25]};
 function openPV(id){
@@ -760,7 +894,7 @@ function openPV(id){
  if(mimg(p)){GAL.push({src:mimg(p),alt:`${p.w||'Model'} wearing the ${p.n}`,m:1});(p.w?LOOK[p.w]||[]:MOD[p.id].slice(1)).filter(id=>id!==p.id).forEach(id=>{const x=P.find(q=>q.id===id);GAL.push({src:x.img,alt:x.n})})}
  const look=P.filter(x=>x.k!==p.k&&x.t!=='out').sort((a,b)=>((a.id*7+id)%11)-((b.id*7+id)%11)).slice(0,3);
  const cta=p.t==='out'?`<button class="bk" data-toast="We'll email you if ${p.n} comes back">Sold out · Notify me</button>`:`<button class="bk" id="padd" data-add="${p.id}" data-sz="">${p.t==='pre'?'Pre-order':'Add to bag'} · ${inr(p.p)}</button>`;
- $('#pdp').innerHTML=`<button class="x" data-close aria-label="Close">×</button><div class="pg">${badge(p)}<img id="pgm" src="${GAL[0].src}" alt="${GAL[0].alt}"></div><div class="pb">
+ $('#pdp').innerHTML=`<button class="x" data-close aria-label="Close">×</button><div class="pg">${badge(p)}<img id="pgm" class="cut" src="${cutOf(GAL[0].src)}" alt="${GAL[0].alt}"><span class="hint3d" aria-hidden="true">3D · ${matchMedia('(hover:hover)').matches?'move or drag':'drag'} to turn</span></div><div class="pb">
  ${GAL.length>1?`<div class="look"><span>${p.w?`The ${p.w} look`:'On model'}</span><div>${GAL.map((g,i)=>`<button data-gi="${i}" class="${i?'':'on'} ${g.m?'m':''}" aria-label="${g.alt}" title="${g.alt}"><img src="${g.src}" alt=""></button>`).join('')}</div></div>`:''}<span class="crumb">Shop / ${KN[p.k]}${p.w?` · As worn by ${p.w}`:''}</span><h2>${p.n}</h2>
  <div class="pr mono">${inr(p.p)}<small>Inclusive of all taxes</small></div>
  <div class="cl" style="font-size:13.5px;color:var(--ink)"><i style="background:${p.col};width:14px;height:14px"></i>Colour: ${CN[p.col]||''}</div>
@@ -774,7 +908,7 @@ function openPV(id){
  <details><summary>Shipping and exchanges</summary><p>Dispatched in 1 to 2 days and delivered in 3 to 6. Exchange any size within 7 days of delivery.</p></details>
  <div class="ctl"><h4>Complete the look</h4><div>${look.map(x=>`<button data-pv="${x.id}" aria-label="${x.n}">${pim(x)}</button>`).join('')}</div></div>
  </div>`;
- closeAll();B.classList.add('pv');$('#pdp').scrollTop=0;$('.pdp .pb').scrollTop=0;
+ closeAll();B.classList.add('pv');$('#pdp').scrollTop=0;$('.pdp .pb').scrollTop=0;V3.mount(GAL[0]);
 }
 let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2400)};
 const B=document.body;const closeAll=()=>B.classList.remove('bag','find','mm','pv','md');
@@ -782,7 +916,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('a,button');if(!t)return;const d=t.dataset;
  if(d.f){filter=(t.id==='filt'&&filter!=='all')?'all':d.f;grid();closeAll()}
  if(d.pv){e.preventDefault();openPV(+d.pv);return}
- if(d.gi){const g=GAL[+d.gi],m=$('#pgm');m.src=g.src;m.alt=g.alt;m.classList.toggle('model',!!g.m);t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));return}
+ if(d.gi){const g=GAL[+d.gi],m=$('#pgm');m.src=g.m?g.src:cutOf(g.src);m.alt=g.alt;m.classList.toggle('model',!!g.m);m.classList.toggle('cut',!g.m);V3.show(g);t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));return}
  if(d.psz){pvSel=d.psz;t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b===t));const a=$('#padd');if(a)a.dataset.sz=pvSel;return}
  if(d.add){const id=+d.add,p=P.find(x=>x.id===id);if(d.sz===''){toast('Pick a size first');return}
   const sz=d.sz||defSz(p),f=bag.find(i=>i.id===id&&i.sz===sz);f?f.q++:bag.push({id,q:1,sz});renderBag();closeAll();B.classList.add('bag')}
