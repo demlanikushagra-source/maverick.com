@@ -432,6 +432,56 @@ body.dark .mark,:root[data-theme=dark] body:not(.light) .mark{background:linear-
 
 
 @media(max-width:640px){.faces{padding:40px 24px 48px}.fpro .im,.fpro .pi{width:100%}.fpro .see{margin-right:0}.city.c-1{display:none}.globe h2{font-size:30px}}
+
+/* ---------- 3D trailer ---------- */
+.hero{perspective:1600px;perspective-origin:50% 45%}
+.hero .slide{transform-origin:50% 50% -50vw;backface-visibility:hidden;transition:transform 1.05s cubic-bezier(.65,0,.25,1),opacity .9s,filter .9s;transform:rotateY(-62deg);filter:brightness(.4)}
+.hero .slide.on{transform:none;filter:none;z-index:1}
+.hero .slide.off{transform:rotateY(62deg);opacity:0;filter:brightness(.4)}
+.slide.photo,.slide.solo,.slide.trio,.slide.line{perspective:1100px}
+.hero .tilt{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+/* photo: slow dolly-in through depth */
+.slide.photo.on .kb{animation:dolly 6s cubic-bezier(.2,.6,.2,1) both}
+@keyframes dolly{from{transform:translateZ(-260px) rotateX(6deg) rotateY(-8deg) scale(1.3)}to{transform:translateZ(0) rotateX(0) rotateY(0) scale(1.06)}}
+/* trio: three standing panels at different depths */
+.slide.trio .cols{transform-style:preserve-3d;gap:18px;padding:0 4%}
+.slide.trio .cc{border-radius:6px;box-shadow:0 40px 80px rgba(0,0,0,.55);transform-style:preserve-3d}
+.slide.trio .cc:nth-child(1){--r:24deg;--z:-60px}
+.slide.trio .cc:nth-child(2){--r:0deg;--z:90px}
+.slide.trio .cc:nth-child(3){--r:-24deg;--z:-60px}
+.slide.trio .cc{transform:rotateY(var(--r)) translateZ(var(--z))}
+.slide.trio.on .cc{animation:card3d 1.1s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--i)*.14s + .25s)}
+@keyframes card3d{from{transform:rotateY(calc(var(--r)*3)) rotateX(28deg) translateZ(-700px) translateY(80px);opacity:0}to{transform:rotateY(var(--r)) translateZ(var(--z));opacity:1}}
+.slide.trio .cc figcaption{transform:translateZ(70px)}
+.slide.trio .cc::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.22) 48%,transparent 60%);background-size:250% 100%;background-position:130% 0;pointer-events:none}
+.slide.trio.on .cc::after{animation:glare 2.2s .9s ease-out both}
+@keyframes glare{to{background-position:-40% 0}}
+/* solo: subject floats forward from the blurred background */
+.slide.solo{transform-style:preserve-3d}
+.slide.solo.on .kb:not(.bgblur){animation:pop3d 1.6s cubic-bezier(.2,.75,.2,1) both}
+@keyframes pop3d{from{transform:translateZ(-500px) rotateY(-30deg);opacity:0}to{transform:translateZ(60px) rotateY(0);opacity:1}}
+.slide.solo .solotag{transform:translateZ(40px);right:60px;top:130px}
+.slide.solo.on .solotag{animation:tag3d 1s .5s cubic-bezier(.2,.75,.2,1) both}
+@keyframes tag3d{from{transform:translateZ(-200px) rotateX(-40deg);opacity:0}to{transform:translateZ(40px);opacity:1}}
+/* line: six characters on a curved carousel */
+.slide.line .six{transform-style:preserve-3d;gap:10px;padding:5% 3%;align-items:center}
+.slide.line .six img{border-radius:6px;height:82%;box-shadow:0 30px 60px rgba(0,0,0,.6);--a:calc((var(--i) - 2.5) * 13deg);transform:rotateY(calc(var(--a) * -1)) translateZ(calc(80px - (var(--i) - 2.5) * (var(--i) - 2.5) * 22px))}
+.slide.line.on .six img{animation:ring3d 1.2s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--i)*.09s + .2s)}
+@keyframes ring3d{from{transform:rotateY(calc(var(--a) * -4)) translateZ(-900px);opacity:0}to{transform:rotateY(calc(var(--a) * -1)) translateZ(calc(80px - (var(--i) - 2.5) * (var(--i) - 2.5) * 22px));opacity:1}}
+.slide.line .linelogo{transform:translateZ(90px)}
+@media(max-width:700px){
+ .hero .slide{transform:rotateY(-48deg)}.hero .slide.off{transform:rotateY(48deg)}
+ .slide.trio .cols{gap:6px;padding:0 2%}
+ .slide.trio .cc:nth-child(1){--r:16deg;--z:-30px}.slide.trio .cc:nth-child(2){--z:40px}.slide.trio .cc:nth-child(3){--r:-16deg;--z:-30px}
+ .slide.line .six img{height:92%;--a:0deg;transform:translateZ(0)}
+ .slide.trio .cc figcaption,.slide.line .linelogo{transform:none}
+ .slide.solo .solotag,.slide.solo.on .solotag{transform:none;right:18px;animation-name:fadeup}
+ .slide.line.on .six img{animation:rise3d .9s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--i)*.08s)}
+}
+@keyframes fadeup{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes rise3d{from{transform:translateZ(-500px) rotateX(30deg);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero .slide,.hero .slide.off{transform:none;transition:opacity .4s}.slide.on *{animation:none!important}}
+.hero.paused .slide.on .cc,.hero.paused .slide.on .six img,.hero.paused .slide.on .kb,.hero.paused .slide.on .solotag{animation-play-state:paused}
 </style>
 </head>
 <body class="pre-on">
@@ -767,9 +817,11 @@ tick();setInterval(tick,30000);
  bar.innerHTML=S.map(()=>'<i><b></b></i>').join('');const I=[...bar.children];
  let k=0,timer=null,left=0,started=0,paused=false;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- function show(n){k=(n+S.length)%S.length;S.forEach((s,i)=>s.classList.toggle('on',i===k));I.forEach((b,i)=>{b.className=i<k?'done':'';b.firstChild.style.animation='none'});const d=+S[k].dataset.d;I[k].style.setProperty('--d',d+'s');void I[k].offsetWidth;I[k].firstChild.style.animation='';I[k].className='now';left=d*1000;run()}
+ function show(n){const pk=k;k=(n+S.length)%S.length;S.forEach((s,i)=>{s.classList.toggle('off',i===pk&&pk!==k);s.classList.toggle('on',i===k)});I.forEach((b,i)=>{b.className=i<k?'done':'';b.firstChild.style.animation='none'});const d=+S[k].dataset.d;I[k].style.setProperty('--d',d+'s');void I[k].offsetWidth;I[k].firstChild.style.animation='';I[k].className='now';left=d*1000;run()}
  function run(){clearTimeout(timer);if(paused)return;started=Date.now();timer=setTimeout(()=>show(k+1),left)}
- window.mvFilm={start(){if(reduce){show(S.length-1);hero.classList.add('paused');paused=true;clearTimeout(timer)}else show(0)}};
+ 
+{const H=document.querySelector('.hero');if(H&&matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let raf;H.addEventListener('pointermove',e=>{const r=H.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{H.querySelectorAll('.slide').forEach(sl=>{sl.style.perspectiveOrigin=`${50+x*30}% ${45+y*30}%`});H.style.perspectiveOrigin=`${50-x*20}% ${45-y*20}%`})});H.addEventListener('pointerleave',()=>{H.style.perspectiveOrigin='';H.querySelectorAll('.slide').forEach(sl=>sl.style.perspectiveOrigin='')})}}
+window.mvFilm={start(){if(reduce){show(S.length-1);hero.classList.add('paused');paused=true;clearTimeout(timer)}else show(0)}};
  $('#pause').addEventListener('click',e=>{paused=!paused;hero.classList.toggle('paused',paused);e.currentTarget.textContent=paused?'▶':'❚❚';e.currentTarget.setAttribute('aria-label',paused?'Play':'Pause');if(paused){clearTimeout(timer);left-=Date.now()-started}else run()});
  $('#replay').addEventListener('click',()=>{paused=false;hero.classList.remove('paused');$('#pause').textContent='❚❚';scrollTo({top:0});show(0)});
 }
