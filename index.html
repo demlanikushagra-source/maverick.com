@@ -192,7 +192,7 @@ body.mm .mnav{display:flex}
 .six{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
 .six img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
 .slide.on .six img{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.1s)}
-.linelogo{position:absolute;left:50%;top:44%;width:min(520px,70vw);transform:translate(-50%,-50%);color:#fff;z-index:2;filter:drop-shadow(0 4px 20px rgba(0,0,0,.6))}
+.linelogo{position:absolute;left:50%;top:50%;width:min(520px,70vw);transform:translate(-50%,-50%);color:#fff;z-index:2;filter:drop-shadow(0 4px 20px rgba(0,0,0,.6))}
 .city img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
 @media(max-width:700px){.six{grid-template-columns:repeat(3,minmax(0,1fr))}.cc figcaption{top:156px;left:10px}.cc b{font-size:20px}.solotag{top:160px;right:18px}}
 /* product photos */
@@ -468,13 +468,13 @@ body.dark .mark,:root[data-theme=dark] body:not(.light) .mark{background:linear-
 .slide.line .six img{border-radius:6px;height:82%;box-shadow:0 30px 60px rgba(0,0,0,.6);--a:calc((var(--i) - 2.5) * 13deg);transform:rotateY(calc(var(--a) * -1)) translateZ(calc(80px - (var(--i) - 2.5) * (var(--i) - 2.5) * 22px))}
 .slide.line.on .six img{animation:ring3d 1.2s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--i)*.09s + .2s)}
 @keyframes ring3d{from{transform:rotateY(calc(var(--a) * -4)) translateZ(-900px);opacity:0}to{transform:rotateY(calc(var(--a) * -1)) translateZ(calc(80px - (var(--i) - 2.5) * (var(--i) - 2.5) * 22px));opacity:1}}
-.slide.line .linelogo{transform:translateZ(90px)}
+.slide.line .linelogo{transform:translate(-50%,-50%) translateZ(90px)}
 @media(max-width:700px){
  .hero .slide{transform:rotateY(-48deg)}.hero .slide.off{transform:rotateY(48deg)}
  .slide.trio .cols{gap:6px;padding:0 2%}
  .slide.trio .cc:nth-child(1){--r:16deg;--z:-30px}.slide.trio .cc:nth-child(2){--z:40px}.slide.trio .cc:nth-child(3){--r:-16deg;--z:-30px}
  .slide.line .six img{height:92%;--a:0deg;transform:translateZ(0)}
- .slide.trio .cc figcaption,.slide.line .linelogo{transform:none}
+ .slide.trio .cc figcaption{transform:none}.slide.line .linelogo{transform:translate(-50%,-50%)}
  .slide.solo .solotag,.slide.solo.on .solotag{transform:none;right:18px;animation-name:fadeup}
  .slide.line.on .six img{animation:rise3d .9s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--i)*.08s)}
 }
