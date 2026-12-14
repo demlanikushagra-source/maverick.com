@@ -517,13 +517,19 @@ body.dark .mark,:root[data-theme=dark] body:not(.light) .mark{background:linear-
 @media(prefers-reduced-motion:reduce){.g3,.g3::after,.im.st .pvl::before,.ccard .im::before{animation:none!important}}
 
 /* ---------- 3D moving logo in the footer ---------- */
-.mark3d{position:relative;width:min(560px,80vw);aspect-ratio:900/247;margin:30px auto 56px;perspective:1100px}
+.mark3d{position:relative;width:min(560px,80vw);aspect-ratio:900/247;margin:30px auto 100px;perspective:1100px}
 .m3r{position:absolute;inset:0;transform-style:preserve-3d;animation:m3turn 9s ease-in-out infinite}
 .m3r>.lg-img{position:absolute;inset:0;width:100%;height:100%;margin:0}
-.m3l{transform:translateZ(calc(var(--i) * -2.3px));background:hsl(0 0% calc(52% - var(--i) * 1.6%))!important}
+.m3l{transform:translateZ(calc(var(--i) * -1.45px));background:hsl(0 0% calc(58% - var(--i) * 1.65%))!important}
+.m3l[style="--i:1"]{background:#8d8d8d!important}
+.m3r>.mark.m3f{background-size:220% 100%!important;animation:m3metal 9s ease-in-out infinite}
+@keyframes m3metal{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.m3rf{transform:translateY(102%) scaleY(-1);opacity:.17;-webkit-mask:var(--lgm) center/contain no-repeat,linear-gradient(to top,#000 0%,transparent 58%);-webkit-mask-composite:source-in;mask:var(--lgm) center/contain no-repeat,linear-gradient(to top,#000 0%,transparent 58%);mask-composite:intersect}
+.mark3d.live .m3r{animation:none;transform:translateY(-4px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+.mark3d{cursor:grab}
 .m3r>.mark.m3f{transform:translateZ(.6px)}
 .m3s{transform:translateZ(1.2px);background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.42) 46%,rgba(255,255,255,.1) 52%,transparent 62%)!important;background-size:260% 100%!important;animation:m3sheen 9s ease-in-out infinite;pointer-events:none}
-.m3sh{position:absolute;left:12%;right:12%;bottom:-26px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);filter:blur(3px);animation:m3shadow 9s ease-in-out infinite}
+.m3sh{position:absolute;left:12%;right:12%;bottom:-20px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);filter:blur(3px);animation:m3shadow 9s ease-in-out infinite}
 @keyframes m3turn{0%,100%{transform:translateY(0) rotateX(8deg) rotateY(-26deg)}50%{transform:translateY(-8px) rotateX(-4deg) rotateY(26deg)}}
 @keyframes m3sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 @keyframes m3shadow{0%,100%{transform:scaleX(.92);opacity:.9}50%{transform:scaleX(.8);opacity:.55}}
@@ -531,14 +537,14 @@ body.dark .mark,:root[data-theme=dark] body:not(.light) .mark{background:linear-
 body.dark .m3l,:root[data-theme=dark] body:not(.light) .m3l{background:hsl(0 0% calc(42% - var(--i) * 1.6%))!important}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) body:not(.light) .m3l{background:hsl(0 0% calc(42% - var(--i) * 1.6%))!important}}
 body.dark .m3sh,:root[data-theme=dark] body:not(.light) .m3sh{background:radial-gradient(closest-side,rgba(255,255,255,.12),transparent)}
-@media(max-width:640px){.mark3d{margin:20px auto 44px}.m3l{transform:translateZ(calc(var(--i) * -1.5px))}}
-@media(prefers-reduced-motion:reduce){.m3r,.m3s,.m3sh{animation:none}.m3r{transform:rotateX(6deg) rotateY(-14deg)}}
+@media(max-width:640px){.mark3d{margin:20px auto 60px}.m3l{transform:translateZ(calc(var(--i) * -.95px))}}
+@media(prefers-reduced-motion:reduce){.m3r,.m3s,.m3sh,.m3r>.mark.m3f{animation:none}.m3r{transform:rotateX(6deg) rotateY(-14deg)}}
 
 /* ---------- 3D header logo ---------- */
 .logo3d{position:relative;display:block;width:118px;aspect-ratio:900/247;perspective:420px}
 .l3r{position:absolute;inset:0;transform-style:preserve-3d;animation:l3turn 8s ease-in-out infinite}
 .l3r>.lg-img{position:absolute;inset:0;width:100%;height:100%}
-.l3l{transform:translateZ(calc(var(--i) * -.9px));opacity:calc(.62 - var(--i) * .035)}
+.l3l{transform:translateZ(calc(var(--i) * -.62px));opacity:calc(.66 - var(--i) * .028)}
 .l3f{transform:translateZ(.3px)}
 .l3s{transform:translateZ(.6px);background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.55) 46%,rgba(255,255,255,.1) 52%,transparent 62%)!important;background-size:280% 100%!important;animation:l3sheen 8s ease-in-out infinite;pointer-events:none}
 a:hover>.logo3d .l3r,a:focus-visible>.logo3d .l3r{animation:l3spin 1.1s cubic-bezier(.3,.7,.2,1) 1}
@@ -546,6 +552,24 @@ a:hover>.logo3d .l3r,a:focus-visible>.logo3d .l3r{animation:l3spin 1.1s cubic-be
 @keyframes l3sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 @keyframes l3spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
 @media(prefers-reduced-motion:reduce){.l3r,.l3s{animation:none!important}.l3r{transform:rotateY(-14deg)}}
+
+/* ---------- 3D logo in the trailer's final scene ---------- */
+.linelogo{aspect-ratio:900/247;perspective:900px;display:block}
+.t3r{position:absolute;inset:0;transform-style:preserve-3d}
+.t3r>.lg-img{position:absolute;inset:0;width:100%;height:100%}
+.t3l{transform:translateZ(calc(var(--i) * -2.4px));background:hsl(0 0% calc(56% - var(--i) * 2.2%))!important}
+.t3l[style="--i:1"]{background:#9a9a9a!important}
+.t3f{transform:translateZ(.5px);background:linear-gradient(115deg,#fff 0%,#cfcfcf 30%,#fff 48%,#bdbdbd 66%,#fff 100%)!important;background-size:220% 100%!important}
+.t3s{transform:translateZ(1px);background:linear-gradient(105deg,transparent 34%,rgba(255,255,255,.9) 47%,rgba(255,255,255,.2) 53%,transparent 62%)!important;background-size:280% 100%!important}
+.slide.line.on .t3r{animation:t3in 1.7s cubic-bezier(.2,.75,.2,1) both,t3turn 7s ease-in-out 1.7s infinite}
+.slide.line.on .t3f{animation:t3metal 7s ease-in-out 1.7s infinite}
+.slide.line.on .t3s{animation:t3sheen 7s ease-in-out .9s infinite}
+@keyframes t3in{0%{transform:translateZ(-260px) rotateY(-160deg) rotateX(18deg);opacity:0}35%{opacity:1}100%{transform:rotateX(8deg) rotateY(-28deg)}}
+@keyframes t3turn{0%,100%{transform:rotateX(8deg) rotateY(-28deg)}50%{transform:translateY(-6px) rotateX(-5deg) rotateY(28deg)}}
+@keyframes t3metal{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+@keyframes t3sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@media(max-width:640px){.t3l{transform:translateZ(calc(var(--i) * -1.3px))}}
+@media(prefers-reduced-motion:reduce){.slide.line.on .t3r,.slide.line.on .t3f,.slide.line.on .t3s{animation:none}.t3r{transform:rotateY(-14deg)}}
 </style>
 <script>
 /* always open the site from the very top */
@@ -577,7 +601,7 @@ addEventListener('pageshow',e=>{if(e.persisted)mvTop()});
     <div class="dd"><button aria-haspopup="true">Our story</button><div class="menu"><a href="#bts">About us</a><a href="help.html">Help centre</a><a href="help.html#contact">Contact us</a></div></div>
   </nav>
   <button class="burger" id="burger" aria-label="Menu">☰</button>
-  <a href="#top" aria-label="Maverick home"><span class="logo3d" role="img" aria-label="Maverick"><span class="l3r"><span class="lg-img l3l" style="--i:8"></span><span class="lg-img l3l" style="--i:7"></span><span class="lg-img l3l" style="--i:6"></span><span class="lg-img l3l" style="--i:5"></span><span class="lg-img l3l" style="--i:4"></span><span class="lg-img l3l" style="--i:3"></span><span class="lg-img l3l" style="--i:2"></span><span class="lg-img l3l" style="--i:1"></span><span class="logo lg-img l3f"></span><span class="lg-img l3s"></span></span></span></a>
+  <a href="#top" aria-label="Maverick home"><span class="logo3d" role="img" aria-label="Maverick"><span class="l3r"><span class="lg-img l3l" style="--i:14"></span><span class="lg-img l3l" style="--i:13"></span><span class="lg-img l3l" style="--i:12"></span><span class="lg-img l3l" style="--i:11"></span><span class="lg-img l3l" style="--i:10"></span><span class="lg-img l3l" style="--i:9"></span><span class="lg-img l3l" style="--i:8"></span><span class="lg-img l3l" style="--i:7"></span><span class="lg-img l3l" style="--i:6"></span><span class="lg-img l3l" style="--i:5"></span><span class="lg-img l3l" style="--i:4"></span><span class="lg-img l3l" style="--i:3"></span><span class="lg-img l3l" style="--i:2"></span><span class="lg-img l3l" style="--i:1"></span><span class="logo lg-img l3f"></span><span class="lg-img l3s"></span></span></span></a>
   <div class="nr">
     <button class="sl" data-open="find"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search</button>
     <button class="lg" data-toast="Log in is not connected in this demo">Log in</button>
@@ -603,7 +627,7 @@ addEventListener('pageshow',e=>{if(e.persisted)mvTop()});
   <div class="slide trio" data-d="2"><div class="cols"><figure class="cc" style="--i:0"><img src="img/char1.jpg" alt="Rogue in the panel track jacket"><figcaption><span class="mono">Panel track jacket</span><b>Rogue</b></figcaption></figure><figure class="cc" style="--i:1"><img src="img/char2.jpg" alt="Nova in the logo crop tee"><figcaption><span class="mono">Logo crop tee</span><b>Nova</b></figcaption></figure><figure class="cc" style="--i:2"><img src="img/char3.jpg" alt="Orbit in the chrome graphic tee"><figcaption><span class="mono">Chrome graphic tee</span><b>Orbit</b></figcaption></figure></div></div>
   <div class="slide trio" data-d="2"><div class="cols"><figure class="cc" style="--i:0"><img src="img/char4.jpg" alt="Seven in the no. 07 mesh jersey"><figcaption><span class="mono">No. 07 mesh jersey</span><b>Seven</b></figcaption></figure><figure class="cc" style="--i:1"><img src="img/char5.jpg" alt="Shade in the cropped hoodie"><figcaption><span class="mono">Cropped hoodie</span><b>Shade</b></figcaption></figure><figure class="cc" style="--i:2"><img src="img/char6.jpg" alt="Drift in the two-tone tracksuit"><figcaption><span class="mono">Two-tone tracksuit</span><b>Drift</b></figcaption></figure></div></div>
   <div class="slide solo" data-d="1.6"><img class="kb" src="img/char4.jpg" alt="Seven in the No. 07 mesh jersey"><img class="kb bgblur" src="img/char4.jpg" alt=""><div class="solotag"><span class="mono">CHARACTER 04</span><b>Seven</b></div></div>
-  <div class="slide line" data-d="2.8"><div class="six"><img src="img/char1.jpg" alt="Rogue" style="--i:0"><img src="img/char2.jpg" alt="Nova" style="--i:1"><img src="img/char3.jpg" alt="Orbit" style="--i:2"><img src="img/char4.jpg" alt="Seven" style="--i:3"><img src="img/char5.jpg" alt="Shade" style="--i:4"><img src="img/char6.jpg" alt="Drift" style="--i:5"></div><span class="lg-img linelogo" role="img" aria-label="Maverick"></span></div>
+  <div class="slide line" data-d="2.8"><div class="six"><img src="img/char1.jpg" alt="Rogue" style="--i:0"><img src="img/char2.jpg" alt="Nova" style="--i:1"><img src="img/char3.jpg" alt="Orbit" style="--i:2"><img src="img/char4.jpg" alt="Seven" style="--i:3"><img src="img/char5.jpg" alt="Shade" style="--i:4"><img src="img/char6.jpg" alt="Drift" style="--i:5"></div><span class="linelogo" role="img" aria-label="Maverick"><span class="t3r"><span class="lg-img t3l" style="--i:16"></span><span class="lg-img t3l" style="--i:15"></span><span class="lg-img t3l" style="--i:14"></span><span class="lg-img t3l" style="--i:13"></span><span class="lg-img t3l" style="--i:12"></span><span class="lg-img t3l" style="--i:11"></span><span class="lg-img t3l" style="--i:10"></span><span class="lg-img t3l" style="--i:9"></span><span class="lg-img t3l" style="--i:8"></span><span class="lg-img t3l" style="--i:7"></span><span class="lg-img t3l" style="--i:6"></span><span class="lg-img t3l" style="--i:5"></span><span class="lg-img t3l" style="--i:4"></span><span class="lg-img t3l" style="--i:3"></span><span class="lg-img t3l" style="--i:2"></span><span class="lg-img t3l" style="--i:1"></span><span class="lg-img t3f"></span><span class="lg-img t3s"></span></span></span></div>
   <div class="cutbar" id="cutbar" aria-hidden="true"></div>
   <div class="hshade" aria-hidden="true"></div>
   <div class="htxt"><div class="hmeta"><i aria-hidden="true"></i>Drop 07 · Off Grid is live</div><h1 class="pix">Maverick, welcome to the pack</h1><p>Six characters, twenty-five pieces, one numbered run. Made once and never restocked.</p><div class="hcta"><a class="w" href="#arrivals" data-f="all">Shop the drop</a><a class="o" href="#cast">Meet the cast</a></div></div>
@@ -678,7 +702,7 @@ addEventListener('pageshow',e=>{if(e.persisted)mvTop()});
 </main>
 
 <footer id="foot" class="g">
-  <div class="mark3d" id="mark3d" role="img" aria-label="Maverick logo"><div class="m3r"><span class="lg-img m3l" style="--i:14"></span><span class="lg-img m3l" style="--i:13"></span><span class="lg-img m3l" style="--i:12"></span><span class="lg-img m3l" style="--i:11"></span><span class="lg-img m3l" style="--i:10"></span><span class="lg-img m3l" style="--i:9"></span><span class="lg-img m3l" style="--i:8"></span><span class="lg-img m3l" style="--i:7"></span><span class="lg-img m3l" style="--i:6"></span><span class="lg-img m3l" style="--i:5"></span><span class="lg-img m3l" style="--i:4"></span><span class="lg-img m3l" style="--i:3"></span><span class="lg-img m3l" style="--i:2"></span><span class="lg-img m3l" style="--i:1"></span><span class="mark lg-img m3f"></span><span class="lg-img m3s"></span></div><span class="m3sh"></span></div>
+  <div class="mark3d" id="mark3d" role="img" aria-label="Maverick logo"><div class="m3r"><span class="lg-img m3rf" aria-hidden="true"></span><span class="lg-img m3l" style="--i:22"></span><span class="lg-img m3l" style="--i:21"></span><span class="lg-img m3l" style="--i:20"></span><span class="lg-img m3l" style="--i:19"></span><span class="lg-img m3l" style="--i:18"></span><span class="lg-img m3l" style="--i:17"></span><span class="lg-img m3l" style="--i:16"></span><span class="lg-img m3l" style="--i:15"></span><span class="lg-img m3l" style="--i:14"></span><span class="lg-img m3l" style="--i:13"></span><span class="lg-img m3l" style="--i:12"></span><span class="lg-img m3l" style="--i:11"></span><span class="lg-img m3l" style="--i:10"></span><span class="lg-img m3l" style="--i:9"></span><span class="lg-img m3l" style="--i:8"></span><span class="lg-img m3l" style="--i:7"></span><span class="lg-img m3l" style="--i:6"></span><span class="lg-img m3l" style="--i:5"></span><span class="lg-img m3l" style="--i:4"></span><span class="lg-img m3l" style="--i:3"></span><span class="lg-img m3l" style="--i:2"></span><span class="lg-img m3l" style="--i:1"></span><span class="mark lg-img m3f"></span><span class="lg-img m3s"></span></div><span class="m3sh"></span></div>
   <div class="fcols">
     <div><h4>Maverick</h4><p>Oversized streetwear in numbered runs. Every drop is made once and never restocked.</p><div class="soc"><a href="#foot" aria-label="Instagram" data-toast="Opens Instagram on the live site"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a href="#foot" aria-label="YouTube" data-toast="Opens YouTube on the live site"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg></a><a href="#foot" aria-label="X" data-toast="Opens X on the live site"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20" stroke="currentColor" stroke-width="1.8"/></svg></a></div></div>
     <nav aria-label="Shop"><h4>Shop</h4><a href="#arrivals" data-f="all">New arrivals</a><a href="#arrivals" data-f="jacket">Jackets</a><a href="#arrivals" data-f="hoodie">Hoodies</a><a href="#arrivals" data-f="tee">Tees &amp; tops</a><a href="#arrivals" data-f="bottom">Bottoms</a></nav>
@@ -805,7 +829,7 @@ function grid(){
 const F=P.find(x=>x.id===9);
 $('#fpro').innerHTML=`${stand({...F,t:''})}${info(F)}<a class="see arr" href="#arrivals">See the piece</a>`;watch3d($('#fpro'));
 const fc=[['swirljacket','#e6e8ec'],['starhoodie','#efe9df'],['jersey','#d9dde3'],['starpants','#e4e1da'],['windbreaker','#dfe6ee'],['orangeshorts','#ece8e1'],['swirlpants','#d5d9d2'],['funnelsweat','#e6e2ec'],['muscletee','#cfd6de'],['jacket','#d9dde3'],['bluetee','#efe9df'],['cargo','#e4e1da'],['hoodie','#c9ced6'],['tank','#dfe6ee'],['shorts','#ece8e1'],['bonetee','#d5d9d2'],['ashhoodie','#e6e2ec']];
-$('#feed').innerHTML=fc.map(([f,bg])=>{const p=P.find(x=>x.img==='img/'+f+'.jpg');return `<a href="#arrivals" ${p?`data-pv="${p.id}"`:""} class="fi" style="background:${bg}" aria-label="${p?p.n:''}"><img class="ph" src="img/${f}.jpg" alt="${p?p.n:''}" loading="lazy"><span class="fcap">${p?p.n:''}</span></a>`}).join('');
+$('#feed').innerHTML=fc.map(([f,bg])=>{const p=P.find(x=>x.img.split('?')[0]==='img/'+f+'.jpg');return `<a href="#arrivals" ${p?`data-pv="${p.id}"`:""} class="fi" style="background:${bg}" aria-label="${p?p.n:''}"><img class="ph" src="${p?p.img:`img/${f}.jpg`}" alt="${p?p.n:''}" loading="lazy"><span class="fcap">${p?p.n:''}</span></a>`}).join('');
 
 {
  let d='';for(let i=1;i<9;i++){const r=100*Math.sin(Math.PI*i/9),y=-100*Math.cos(Math.PI*i/9);d+=`<ellipse cx="0" cy="${y.toFixed(1)}" rx="${r.toFixed(1)}" ry="${(r*.18).toFixed(1)}"/>`}
@@ -928,6 +952,14 @@ if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:red
 
 (()=>{const m=document.getElementById('mark3d');if(!m)return;if(!('IntersectionObserver' in window)){m.classList.add('in3');return}
  new IntersectionObserver(es=>es.forEach(e=>m.classList.toggle('in3',e.isIntersecting)),{rootMargin:'120px'}).observe(m)})();
+
+(()=>{const m=document.getElementById('mark3d');if(!m||!matchMedia('(hover:hover)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const zone=m.parentElement;let t=0;
+ zone.addEventListener('pointermove',e=>{const r=m.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/(r.width/2),y=(e.clientY-(r.top+r.height/2))/(r.height*2);
+  if(Math.abs(x)>1.6||Math.abs(y)>1.4){m.classList.remove('live');return}
+  m.style.setProperty('--ry',(Math.max(-1,Math.min(1,x))*34).toFixed(1)+'deg');m.style.setProperty('--rx',(Math.max(-1,Math.min(1,-y))*16).toFixed(1)+'deg');
+  m.classList.add('live');clearTimeout(t);t=setTimeout(()=>m.classList.remove('live'),2200)},{passive:true});
+ zone.addEventListener('pointerleave',()=>m.classList.remove('live'))})();
 let GAL=[];
 const LOOK={Rogue:[18,20],Nova:[19,20],Orbit:[21,20],Seven:[22,20],Shade:[23,20],Drift:[24,25]};
 function openPV(id){
