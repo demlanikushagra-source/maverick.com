@@ -515,6 +515,24 @@ body.dark .mark,:root[data-theme=dark] body:not(.light) .mark{background:linear-
 .hint3d{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;background:rgba(255,255,255,.9);color:#111;border-radius:99px;padding:7px 14px;font-size:12px;letter-spacing:.02em;box-shadow:0 4px 14px rgba(0,0,0,.08);pointer-events:none;transition:opacity .5s;white-space:nowrap}
 .pg.moved .hint3d,.pg.pgmo .hint3d{opacity:0}
 @media(prefers-reduced-motion:reduce){.g3,.g3::after,.im.st .pvl::before,.ccard .im::before{animation:none!important}}
+
+/* ---------- 3D moving logo in the footer ---------- */
+.mark3d{position:relative;width:min(560px,80vw);aspect-ratio:900/247;margin:30px auto 56px;perspective:1100px}
+.m3r{position:absolute;inset:0;transform-style:preserve-3d;animation:m3turn 9s ease-in-out infinite}
+.m3r>.lg-img{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.m3l{transform:translateZ(calc(var(--i) * -2.3px));background:hsl(0 0% calc(52% - var(--i) * 1.6%))!important}
+.m3r>.mark.m3f{transform:translateZ(.6px)}
+.m3s{transform:translateZ(1.2px);background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.42) 46%,rgba(255,255,255,.1) 52%,transparent 62%)!important;background-size:260% 100%!important;animation:m3sheen 9s ease-in-out infinite;pointer-events:none}
+.m3sh{position:absolute;left:12%;right:12%;bottom:-26px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);filter:blur(3px);animation:m3shadow 9s ease-in-out infinite}
+@keyframes m3turn{0%,100%{transform:translateY(0) rotateX(8deg) rotateY(-26deg)}50%{transform:translateY(-8px) rotateX(-4deg) rotateY(26deg)}}
+@keyframes m3sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes m3shadow{0%,100%{transform:scaleX(.92);opacity:.9}50%{transform:scaleX(.8);opacity:.55}}
+.mark3d:not(.in3) *{animation-play-state:paused}
+body.dark .m3l,:root[data-theme=dark] body:not(.light) .m3l{background:hsl(0 0% calc(42% - var(--i) * 1.6%))!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body:not(.light) .m3l{background:hsl(0 0% calc(42% - var(--i) * 1.6%))!important}}
+body.dark .m3sh,:root[data-theme=dark] body:not(.light) .m3sh{background:radial-gradient(closest-side,rgba(255,255,255,.12),transparent)}
+@media(max-width:640px){.mark3d{margin:20px auto 44px}.m3l{transform:translateZ(calc(var(--i) * -1.5px))}}
+@media(prefers-reduced-motion:reduce){.m3r,.m3s,.m3sh{animation:none}.m3r{transform:rotateX(6deg) rotateY(-14deg)}}
 </style>
 <script>
 /* always open the site from the very top */
@@ -647,7 +665,7 @@ addEventListener('pageshow',e=>{if(e.persisted)mvTop()});
 </main>
 
 <footer id="foot" class="g">
-  <span class="mark lg-img" role="img" aria-label="Maverick logo"></span>
+  <div class="mark3d" id="mark3d" role="img" aria-label="Maverick logo"><div class="m3r"><span class="lg-img m3l" style="--i:14"></span><span class="lg-img m3l" style="--i:13"></span><span class="lg-img m3l" style="--i:12"></span><span class="lg-img m3l" style="--i:11"></span><span class="lg-img m3l" style="--i:10"></span><span class="lg-img m3l" style="--i:9"></span><span class="lg-img m3l" style="--i:8"></span><span class="lg-img m3l" style="--i:7"></span><span class="lg-img m3l" style="--i:6"></span><span class="lg-img m3l" style="--i:5"></span><span class="lg-img m3l" style="--i:4"></span><span class="lg-img m3l" style="--i:3"></span><span class="lg-img m3l" style="--i:2"></span><span class="lg-img m3l" style="--i:1"></span><span class="mark lg-img m3f"></span><span class="lg-img m3s"></span></div><span class="m3sh"></span></div>
   <div class="fcols">
     <div><h4>Maverick</h4><p>Oversized streetwear in numbered runs. Every drop is made once and never restocked.</p><div class="soc"><a href="#foot" aria-label="Instagram" data-toast="Opens Instagram on the live site"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a href="#foot" aria-label="YouTube" data-toast="Opens YouTube on the live site"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg></a><a href="#foot" aria-label="X" data-toast="Opens X on the live site"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20" stroke="currentColor" stroke-width="1.8"/></svg></a></div></div>
     <nav aria-label="Shop"><h4>Shop</h4><a href="#arrivals" data-f="all">New arrivals</a><a href="#arrivals" data-f="jacket">Jackets</a><a href="#arrivals" data-f="hoodie">Hoodies</a><a href="#arrivals" data-f="tee">Tees &amp; tops</a><a href="#arrivals" data-f="bottom">Bottoms</a></nav>
@@ -894,6 +912,9 @@ if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:red
   s.style.setProperty('--ry',(x*12).toFixed(2)+'deg');s.style.setProperty('--rx',(-y*10).toFixed(2)+'deg');
   s.style.setProperty('--gx',((x+.5)*100).toFixed(1)+'%');s.style.setProperty('--gy',((y+.5)*100).toFixed(1)+'%');s.classList.add('tilt');tl=s},{passive:true});
  document.addEventListener('pointerout',e=>{if(!e.relatedTarget)off()});}
+
+(()=>{const m=document.getElementById('mark3d');if(!m)return;if(!('IntersectionObserver' in window)){m.classList.add('in3');return}
+ new IntersectionObserver(es=>es.forEach(e=>m.classList.toggle('in3',e.isIntersecting)),{rootMargin:'120px'}).observe(m)})();
 let GAL=[];
 const LOOK={Rogue:[18,20],Nova:[19,20],Orbit:[21,20],Seven:[22,20],Shade:[23,20],Drift:[24,25]};
 function openPV(id){
