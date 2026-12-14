@@ -516,6 +516,14 @@ body.dark .mark,:root[data-theme=dark] body:not(.light) .mark{background:linear-
 .pg.moved .hint3d,.pg.pgmo .hint3d{opacity:0}
 @media(prefers-reduced-motion:reduce){.g3,.g3::after,.im.st .pvl::before,.ccard .im::before{animation:none!important}}
 </style>
+<script>
+/* always open the site from the very top */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(location.hash&&location.hash!=='#account')history.replaceState(null,'',location.pathname+location.search);
+const mvTop=()=>window.scrollTo(0,0);mvTop();
+addEventListener('DOMContentLoaded',mvTop);addEventListener('load',()=>{mvTop();setTimeout(mvTop,0)});
+addEventListener('pageshow',e=>{if(e.persisted)mvTop()});
+</script>
 </head>
 <body class="pre-on">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
